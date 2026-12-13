@@ -4,9 +4,8 @@
       "slug": "ai-memory",
       "title": "Your AI Remembers. Who Else Can See It?",
       "dek": "An interactive story about AI memory, privacy and timing side channels",
-      "date": "November 2026",
-      "dateISO": "2026-11",
-      "context": "Interactive story for ENGL 2500, Iowa State University",
+      "date": "Sunday, November 15, 2026",
+      "dateISO": "2026-11-15",
       "summary": "An interactive story about how AI memory makes tools faster, how shared memory can leak what other people asked, and why memory needs clear boundaries.",
       "body": [
         {
@@ -235,7 +234,6 @@
       "dek": "A rhetorical analysis of Apple's and Samsung's visions of creativity",
       "date": "Friday, September 25, 2026",
       "dateISO": "2026-09-25",
-      "context": "Written for ENGL 2500, Iowa State University",
       "summary": "Apple's “Crush!” ad and Samsung's “UnCrush” reply make the same claim about tablets and creativity. One difference, who acts on whom, decides which company looks like it's on the creator's side.",
       "notes": {
         "1": "Peter Adams, <a href=\"https://www.marketingdive.com/news/samsung-apple-controversy-crush-ad-ipad-pro/716431/\">“Samsung Swipes at Apple over Controversial ‘Crush!’ Ad for iPad Pro,”</a> Marketing Dive, May 17, 2024.",
