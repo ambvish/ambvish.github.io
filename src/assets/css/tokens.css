@@ -24,13 +24,13 @@
 
   /* Desktop: the aurora wallpaper (src/assets/img/wallpaper.jpg) under a light dark wash, so the
      menu bar and icon labels stay readable. --wall-light is the brightest the washed wallpaper gets
-     behind an icon label (95th percentile, measured at 1440×900, 1280×720 and 390×844), used for
+     behind an icon label (95th percentile, measured at 1440×900, 1280×720, 390×844 and 360×740), used for
      contrast checks; the labels also carry a dark text shadow. */
   --wall: #070a14;
   --wall-wash-top: rgb(4 6 10 / 0.34);
   --wall-wash-mid: rgb(4 6 10 / 0.24);
   --wall-wash-bottom: rgb(4 6 10 / 0.48);
-  --wall-light: #717171;
+  --wall-light: #6c6c6c;
 
   /* Menu bar and dock: dark tinted glass. --menubar is its colour over the wallpaper, used for
      contrast checks and the browser theme colour; --dark-glass is what's painted. */
@@ -103,3 +103,11 @@
   --icon-size: 48px;        /* desktop icons */
   --dock-icon: 48px;        /* dock icons at rest */
 }
+
+/* Phones: the bright middle of the aurora sits behind the home-screen labels, so the wash is darker there. */
+@media (max-width: 899px) {
+  :root {
+    --wall-wash-mid: rgb(4 6 10 / 0.38);
+  }
+}
+

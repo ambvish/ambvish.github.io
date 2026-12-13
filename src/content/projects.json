@@ -1,11 +1,84 @@
 {
-  "filters": ["AI/ML", "Computer Vision", "Web", "Backend", "Hardware", "Research", "Healthcare"],
+  "filters": [
+    "AI/ML",
+    "Computer Vision",
+    "Web",
+    "Backend",
+    "Robotics",
+    "Hardware",
+    "Research",
+    "Healthcare"
+  ],
   "items": [
+    {
+      "slug": "cyclops",
+      "name": "Cyclops: Warehouse Parts Courier",
+      "summary": "A remote-driven robot courier that carries parts down hazardous warehouse aisles so no one has to walk them. It maps carts and columns with a scanning turret, stops itself at open hatches and taped boundaries, and parks at a delivery bay with a green light and a chime.",
+      "tags": [
+        "Robotics",
+        "Hardware"
+      ],
+      "credit": "Team project",
+      "context": "CprE 288 · Iowa State University",
+      "quote": "Cyclops makes the trip instead of the person.",
+      "figures": [
+        {
+          "src": "/assets/img/projects/cyclops-robot.jpg",
+          "width": 1870,
+          "height": 830,
+          "alt": "Top view of the robot with its parts labelled: ESP32 WiFi board, breadboard with red and green LEDs, Arduino UNO R4 for the lights, LCD with four buttons, servo turret with IR and PING sensors, and the TM4C123 LaunchPad",
+          "caption": "The prototype from above, with every board labelled."
+        },
+        {
+          "src": "/assets/img/projects/cyclops-map.png",
+          "width": 1100,
+          "height": 905,
+          "alt": "The control GUI after a test run: a warehouse map with the driven route, scanned carts, a bumped bin, a maintenance opening, and the robot parked at Bay 1 with a banner reading Parked at Bay 1, ready for pickup",
+          "caption": "The live warehouse map I built, at the end of a real test run.",
+          "narrow": true
+        }
+      ],
+      "sections": [
+        {
+          "heading": "The problem",
+          "paragraphs": [
+            "Warehouse aisles hide hazards that change between shifts, and warehousing injures workers at more than twice the national rate (5.5 per 100 workers in 2021, against 2.7). OSHA accident records show how it happens: a hatch cover lifted and laid back unsecured, a warning shouted a moment too late. Every trip a person makes on foot through a busy aisle is a trip on which they can get hurt."
+          ]
+        },
+        {
+          "heading": "How it works",
+          "bullets": [
+            "<strong>Remote driving:</strong> the operator drives from a laptop over WiFi (TCP to an ESP32 bridge, then UART at 115200 baud to a TM4C123). Keys repeat every 80 ms, and the firmware stops the wheels after 300 ms of silence, so a dropped link can never leave it driving blind.",
+            "<strong>A one-eyed scanner:</strong> a servo sweeps an IR and PING sensor across 180° in 2° steps out to 50 cm, and sorts what it finds into pillars and carts by width.",
+            "<strong>Hazards handled on its own:</strong> the bumper backs it away from bins below the scanner's view, floor sensors stop it at open hatches, and taped walkway lines lock forward driving until the operator steers away.",
+            "<strong>A clear arrival:</strong> parked at a bay, driving locks, a chime plays, the light turns from blinking red to green, and the LCD and GUI read <em>Ready for pickup</em>.",
+            "<strong>Turns that match the map:</strong> a BNO055 IMU over I2C measures every turn, so the map stays accurate even when the wheels slip."
+          ]
+        },
+        {
+          "heading": "My part",
+          "paragraphs": [
+            "I built the warehouse-map GUI and the WiFi–UART communication, the driving and straight-line control, bump avoidance, start and park, and the object mapping on the GUI, and I handled integration and testing. On the proposal I drew the technical sketch, wrote the application narrative, and did the final editing. I also pointed out that the operator and the safety supervisor both need the same live picture of the floor, which became the shared hazard map."
+          ]
+        }
+      ],
+      "stack": [
+        "TM4C123",
+        "ESP32 WiFi bridge",
+        "BNO055 IMU (I2C)",
+        "Arduino UNO R4",
+        "Python + pygame-ce"
+      ]
+    },
     {
       "slug": "smart-hospital",
       "name": "Smart Hospital Edge AI on FPGA",
       "summary": "Real-time ECG anomaly detection: a 1D CNN trained on MIT-BIH, quantized to INT8 (4× smaller), and run as Verilog RTL on a Xilinx Zynq-7020 with an FSM-based inference engine at 100 MHz. Fully on-device and privacy-focused.",
-      "tags": ["Hardware", "AI/ML", "Healthcare"],
+      "tags": [
+        "Hardware",
+        "AI/ML",
+        "Healthcare"
+      ],
       "credit": "Solo project",
       "quote": "Heart monitoring that never leaves the device: a neural network small enough to live in silicon, and fast enough to keep pace with every heartbeat.",
       "sections": [
@@ -30,13 +103,22 @@
           ]
         }
       ],
-      "stack": ["PyTorch", "INT8 quantization", "Verilog", "Xilinx Zynq-7020", "MIT-BIH"]
+      "stack": [
+        "PyTorch",
+        "INT8 quantization",
+        "Verilog",
+        "Xilinx Zynq-7020",
+        "MIT-BIH"
+      ]
     },
     {
       "slug": "behavior-engine",
       "name": "Behavior Intelligence Engine",
       "summary": "Skeleton-based fall, person-down, and loitering detection at 18.6 FPS on a laptop CPU. (Built at ApexFlo.)",
-      "tags": ["Computer Vision", "AI/ML"],
+      "tags": [
+        "Computer Vision",
+        "AI/ML"
+      ],
       "credit": "Built at ApexFlo Labs",
       "quote": "Real-time behavior recognition on an ordinary laptop CPU, reading posture instead of faces.",
       "sections": [
@@ -62,13 +144,23 @@
           ]
         }
       ],
-      "stack": ["PyTorch", "ST-GCN", "ONNX", "Computer vision", "Python"]
+      "stack": [
+        "PyTorch",
+        "ST-GCN",
+        "ONNX",
+        "Computer vision",
+        "Python"
+      ]
     },
     {
       "slug": "hermathena",
       "name": "Hermathena",
       "summary": "LLM-driven IT service management with an event-sourced backend. (Built at ApexFlo.)",
-      "tags": ["AI/ML", "Backend", "Web"],
+      "tags": [
+        "AI/ML",
+        "Backend",
+        "Web"
+      ],
       "credit": "Built at ApexFlo Labs",
       "quote": "IT support that starts with a conversation, not a form.",
       "sections": [
@@ -94,13 +186,25 @@
           ]
         }
       ],
-      "stack": ["Python", "FastAPI", "PostgreSQL", "Event sourcing", "React", "TypeScript", "Vite", "LLMs"]
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Event sourcing",
+        "React",
+        "TypeScript",
+        "Vite",
+        "LLMs"
+      ]
     },
     {
       "slug": "prism",
       "name": "PRISM",
       "summary": "Maternal-health clinical decision support for an ICMR project.",
-      "tags": ["Web", "Healthcare"],
+      "tags": [
+        "Web",
+        "Healthcare"
+      ],
       "credit": "Team project",
       "quote": "A second opinion for high-risk pregnancies, built for the Medical Officers on the front line.",
       "sections": [
@@ -126,13 +230,20 @@
           ]
         }
       ],
-      "stack": ["React", "TypeScript", "Supabase", "Clinical decision support"]
+      "stack": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Clinical decision support"
+      ]
     },
     {
       "slug": "agri",
       "name": "Multimodal Agricultural Intelligence",
       "summary": "Multilingual RAG assistant combining agricultural documents, semantic search, and weather data for context-aware farming advice.",
-      "tags": ["AI/ML"],
+      "tags": [
+        "AI/ML"
+      ],
       "credit": "Team project",
       "quote": "Farming advice that reads the manual, checks the sky, and answers in your language.",
       "sections": [
@@ -158,13 +269,23 @@
           ]
         }
       ],
-      "stack": ["Python", "RAG", "LLMs", "Multilingual AI", "Vector search", "Weather APIs"]
+      "stack": [
+        "Python",
+        "RAG",
+        "LLMs",
+        "Multilingual AI",
+        "Vector search",
+        "Weather APIs"
+      ]
     },
     {
       "slug": "had-stack",
       "name": "HAD-Stack",
       "summary": "Physics-guided adversarial training for fraud detection.",
-      "tags": ["Research", "AI/ML"],
+      "tags": [
+        "Research",
+        "AI/ML"
+      ],
       "credit": "With Prof. Chivukula",
       "quote": "Fraudsters adapt. So should the detector.",
       "sections": [
@@ -181,14 +302,26 @@
           ]
         }
       ],
-      "readMore": { "label": "Read the full research write-up", "article": "research-had-stack", "href": "/research/had-stack/" },
-      "stack": ["Adversarial ML", "Game theory", "Transformers", "PyTorch"]
+      "readMore": {
+        "label": "Read the full research write-up",
+        "article": "research-had-stack",
+        "href": "/research/had-stack/"
+      },
+      "stack": [
+        "Adversarial ML",
+        "Game theory",
+        "Transformers",
+        "PyTorch"
+      ]
     },
     {
       "slug": "heart-disease",
       "name": "Heart Disease Predictor",
       "summary": "Logistic Regression, SVM, and Random Forest compared on the UCI dataset, with an interactive Streamlit app.",
-      "tags": ["AI/ML", "Healthcare"],
+      "tags": [
+        "AI/ML",
+        "Healthcare"
+      ],
       "credit": "Solo project",
       "quote": "Three classic models, one honest comparison, and an app to explore it.",
       "sections": [
@@ -212,13 +345,19 @@
           ]
         }
       ],
-      "stack": ["Python", "scikit-learn", "Streamlit"]
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "Streamlit"
+      ]
     },
     {
       "slug": "e-commerce",
       "name": "E-Commerce Ecosystem",
       "summary": "Multi-role marketplace (customers, retailers, wholesalers): Next.js 14, TypeScript, Prisma, AI chatbot support. OOP course project.",
-      "tags": ["Web"],
+      "tags": [
+        "Web"
+      ],
       "credit": "Team project",
       "quote": "One marketplace, three kinds of users: customers, retailers and wholesalers.",
       "sections": [
@@ -242,13 +381,20 @@
           ]
         }
       ],
-      "stack": ["Next.js 14", "TypeScript", "Prisma"]
+      "stack": [
+        "Next.js 14",
+        "TypeScript",
+        "Prisma"
+      ]
     },
     {
       "slug": "facial-expression",
       "name": "Facial Expression Recognition",
       "summary": "A CNN that reads seven emotions from 48×48 faces, replicating a published architecture, and a gradient attack that makes it see Happy with 100% confidence.",
-      "tags": ["AI/ML", "Computer Vision"],
+      "tags": [
+        "AI/ML",
+        "Computer Vision"
+      ],
       "credit": "Team project",
       "quote": "Teaching a network to read faces, then showing how little it takes to fool it.",
       "sections": [
@@ -298,8 +444,99 @@
           ]
         }
       ],
-      "readMore": { "label": "Related: targeted attacks on an MNIST classifier", "article": "research-mnist-pgd", "href": "/research/mnist-pgd/" },
-      "stack": ["Python", "Keras", "TensorFlow", "CNNs", "FER2013", "Adversarial ML"]
+      "readMore": {
+        "label": "Related: targeted attacks on an MNIST classifier",
+        "article": "research-mnist-pgd",
+        "href": "/research/mnist-pgd/"
+      },
+      "stack": [
+        "Python",
+        "Keras",
+        "TensorFlow",
+        "CNNs",
+        "FER2013",
+        "Adversarial ML"
+      ]
+    },
+    {
+      "slug": "pysimpledb",
+      "name": "Query Optimization in pySimpleDB",
+      "summary": "Made a Python database engine smarter about multi-table SQL: filter pushdown, join reordering, and B+ tree indexes, then measured what each change was worth.",
+      "tags": [
+        "Backend"
+      ],
+      "credit": "Team project",
+      "context": "CS F212 · BITS Pilani",
+      "when": "Jan 2026 – May 2026",
+      "quote": "Filter early, join smart, and look things up instead of scanning for them.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "pySimpleDB is a small database engine written in Python. With my team, I extended it to improve how it runs multi-table SQL queries."
+          ]
+        },
+        {
+          "heading": "How it works",
+          "bullets": [
+            "<strong>Filter pushdown:</strong> the planner filters out irrelevant rows as early as possible, so later steps handle less data.",
+            "<strong>Join reordering:</strong> the planner joins related tables first.",
+            "<strong>B+ tree indexes:</strong> in-memory indexes on one or several columns let the engine fetch matching records directly for indexed equality filters, instead of scanning every block."
+          ]
+        },
+        {
+          "heading": "Measuring it",
+          "paragraphs": [
+            "We compared query runtime and database block accesses across planner configurations, including a four-table join, to see what each change was worth."
+          ]
+        }
+      ],
+      "stack": [
+        "Python",
+        "SQL",
+        "Query optimization",
+        "B+ trees"
+      ]
+    },
+    {
+      "slug": "temperature-indicator",
+      "name": "Analog Temperature Indicator",
+      "summary": "A temperature indicator built entirely from analog parts: an LM35 sensor and two comparators light a green, yellow or red LED for each range, without flickering at the thresholds.",
+      "tags": [
+        "Hardware"
+      ],
+      "credit": "Team project",
+      "context": "EE 2300 · Iowa State University",
+      "when": "Oct 2026 – Nov 2026",
+      "quote": "No microcontroller, no code: just a sensor, two comparators and well-chosen voltages.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "With my EE 2300 team, I built an analog circuit that reads temperature with an LM35 sensor and shows the range on green, yellow and red LEDs."
+          ]
+        },
+        {
+          "heading": "How it works",
+          "bullets": [
+            "<strong>Two comparators with feedback:</strong> two LMC660 comparators use feedback to set different switching points as the temperature rises and falls, so the LEDs don't flicker when the temperature sits near a threshold.",
+            "<strong>Simulated first:</strong> we modeled the switching behavior in LTspice before building anything.",
+            "<strong>Then built and tuned:</strong> we assembled the circuit on a breadboard and tuned the reference voltages."
+          ]
+        },
+        {
+          "heading": "Result",
+          "paragraphs": [
+            "We demonstrated the working circuit and measured all four switching points: each landed within 0.05–0.10 V of its design target."
+          ]
+        }
+      ],
+      "stack": [
+        "LM35",
+        "LMC660 comparators",
+        "LTspice",
+        "Breadboard"
+      ]
     }
   ]
 }

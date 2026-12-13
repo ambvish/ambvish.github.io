@@ -1,8 +1,14 @@
 {# Project write-up: title, a one-line tagline, the story, then what it's built with. #}
 <article class="proj">
   <h3 class="proj__title">{{ item.name }}</h3>
-  <p class="proj__tag">{{ item.credit }}{% if item.credit %} · {% endif %}{{ item.tags | join(" · ") }}</p>
+  <p class="proj__tag">{{ [item.credit, item.context, item.when] | select | join(" · ") }}{% if item.tags.length %} · {{ item.tags | join(" · ") }}{% endif %}</p>
   <p class="proj__summary">{{ item.summary }}</p>
+  {%- for figure in item.figures %}
+  <figure class="figure{% if figure.narrow %} figure--narrow{% endif %}">
+    <a href="{{ figure.src }}" target="_blank" rel="noopener noreferrer"><img src="{{ figure.src }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt }}" loading="lazy" decoding="async"><span class="visually-hidden"> (opens the full-size image in a new tab)</span></a>
+    {%- if figure.caption %}<figcaption>{{ figure.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endfor %}
   {%- if item.quote %}
   <blockquote class="proj__quote"><p>{{ item.quote }}</p></blockquote>
   {%- endif %}

@@ -7,14 +7,13 @@
   "url": "https://ambvish.github.io",
   "email": "ambativishnuteja@gmail.com",
   "resume": "/resume.pdf",
-  "photo": "/assets/img/vishnu.jpg",
   "links": {
     "github": "https://github.com/ambvish",
     "linkedin": "https://www.linkedin.com/in/vishnutejaambati/"
   },
   "typing": [
     "Computer Engineering @ Iowa State",
-    "Research Assistant @ AIIRA",
+    "AI Research · VLMs & Computer Vision @ AIIRA",
     "Ex-Founding Engineer @ Hivemind",
     "Building AI systems"
   ],
@@ -26,10 +25,45 @@
     "Research"
   ],
   "intro": {
-    "paragraphs": [
-      "I’m Vishnu, a Computer Engineering student at Iowa State University, pursuing a minor in AI. I transferred from BITS Pilani after two years of studying Computer Science.",
-      "I’m an Undergraduate Research Assistant at the AI Institute for Resilient Agriculture (AIIRA), building vision-language models that guide a robotic arm to harvest saffron. Before that, I was a Founding Engineer at <a href=\"https://hivemind.inc\" target=\"_blank\" rel=\"noopener noreferrer\">Hivemind<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (opens in a new tab)</span></a>, building the core AI behind Iris, an AI portfolio-intelligence platform.",
-      "I build software and intelligent systems—from backend infrastructure and system design to distributed systems, real-time computer vision, LLM applications, and AI/ML. I’m interested in building reliable systems that work beyond the prototype and hold up in production."
+    "sections": [
+      {
+        "paragraphs": [
+          "I’m Vishnu, a <strong>Computer Engineering</strong> student at <strong>Iowa State University</strong>, pursuing a minor in AI. I transferred from <strong>BITS Pilani</strong> after two years of studying Computer Science.",
+          "I build <strong>software and intelligent systems</strong>—from backend infrastructure and system design to distributed systems, real-time computer vision, LLM applications, and AI/ML. I’m interested in building reliable systems that work beyond the prototype and <strong>hold up in production</strong>."
+        ],
+        "photo": {
+          "src": "/assets/img/vishnu.jpg",
+          "width": 600,
+          "height": 800,
+          "alt": "Vishnuteja standing with his arms crossed in front of a stone fountain at night",
+          "caption": "Me"
+        }
+      },
+      {
+        "paragraphs": [
+          "I’m an Undergraduate Research Assistant at the <strong>AI Institute for Resilient Agriculture (AIIRA)</strong>, a $20M NSF- and USDA-funded national AI institute partnered with Carnegie Mellon and NYU. There I build <strong>vision-language models (VLMs)</strong> and <strong>computer vision</strong> that guide a robotic arm to harvest saffron, in work aimed at publication."
+        ],
+        "photo": {
+          "src": "/assets/img/about/tie.jpg",
+          "width": 600,
+          "height": 800,
+          "alt": "Vishnuteja smiling while fixing his tie",
+          "caption": "Dressing up"
+        }
+      },
+      {
+        "paragraphs": [
+          "Before that, I was a <strong>Founding Engineer</strong> at <a href=\"https://hivemind.inc\" target=\"_blank\" rel=\"noopener noreferrer\">Hivemind<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (opens in a new tab)</span></a>, building the core AI behind Iris, an AI portfolio-intelligence platform."
+        ],
+        "photo": {
+          "src": "/assets/img/about/sunset.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "Buildings and trees under a sunset sky",
+          "caption": "Sunset",
+          "wide": true
+        }
+      }
     ]
   },
   "apps": [

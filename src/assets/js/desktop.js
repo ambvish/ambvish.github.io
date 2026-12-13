@@ -5,6 +5,10 @@
 // dot under every app that's running, and the menu bar highlights the app in front.
 // Phones: an app opens full screen over the home screen; the red button closes it.
 //
+// Also on wide screens: the desktop icons can be dragged anywhere, and a right-click (or a
+// two-finger click) on the desktop opens a small menu: open About, Projects or Resume, put the
+// icons back in their column ("Clean Up Icons"), or close every window.
+//
 // Inside Projects and Research a click on an item shows its write-up in the same window, with
 // a Back button. Blog keeps its list beside the open post (list first, then the post, when the
 // window is narrow). Without JavaScript none of this runs: every link is a real page.
@@ -39,6 +43,8 @@ export function initDesktop() {
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKeydown);
   WIDE.addEventListener("change", sync);
+  setUpIcons();
+  setUpDesktopMenu();
 
   // A link such as /#projects (the Back link on a write-up page) opens that app.
   const fromHash = decodeURIComponent(location.hash.slice(1));
@@ -209,6 +215,202 @@ export function initDesktop() {
       handle.addEventListener("pointerup", stop);
       handle.addEventListener("pointercancel", stop);
     });
+  }
+
+  // ---------- Desktop icons you can drag ----------
+
+  function setUpIcons() {
+    const list = desk.querySelector(".icons__list");
+    if (!list) return;
+    let suppressClick = false;
+
+    for (const icon of list.querySelectorAll(".appicon")) {
+      icon.draggable = false;
+      icon.addEventListener("dragstart", (event) => event.preventDefault());
+      icon.addEventListener("pointerdown", (event) => {
+        if (!WIDE.matches || event.button !== 0) return;
+        const item = icon.closest("li");
+        const startX = event.clientX;
+        const startY = event.clientY;
+        let dragging = false;
+        let startLeft = 0;
+        let startTop = 0;
+        // Follow the pointer even when a quick flick leaves the icon before the drag begins.
+        icon.setPointerCapture(event.pointerId);
+
+        const move = (moveEvent) => {
+          const dx = moveEvent.clientX - startX;
+          const dy = moveEvent.clientY - startY;
+          if (!dragging) {
+            if (Math.hypot(dx, dy) < 5) return;
+            dragging = true;
+            freeIcons(list);
+            startLeft = item.offsetLeft;
+            startTop = item.offsetTop;
+            item.classList.add("is-dragging");
+          }
+          // Keep the whole icon on the desk, above the dock.
+          const listBox = list.getBoundingClientRect();
+          const deskBox = desk.getBoundingClientRect();
+          const left = clamp(startLeft + dx, deskBox.left - listBox.left, deskBox.right - listBox.left - item.offsetWidth);
+          const top = clamp(startTop + dy, deskBox.top - listBox.top, deskBox.bottom - listBox.top - item.offsetHeight - 90);
+          item.style.left = `${left}px`;
+          item.style.top = `${top}px`;
+        };
+        const stop = () => {
+          icon.removeEventListener("pointermove", move);
+          icon.removeEventListener("pointerup", stop);
+          icon.removeEventListener("pointercancel", stop);
+          if (dragging) {
+            item.classList.remove("is-dragging");
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 0);
+          }
+        };
+        icon.addEventListener("pointermove", move);
+        icon.addEventListener("pointerup", stop);
+        icon.addEventListener("pointercancel", stop);
+      });
+    }
+
+    // A drag ends with a click on the icon; that click shouldn't open the app.
+    list.addEventListener("click", (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+
+    WIDE.addEventListener("change", () => { if (!WIDE.matches) cleanUpIcons(false); });
+  }
+
+  // From the column to free positions: every icon keeps exactly where it is now.
+  function freeIcons(list) {
+    if (list.classList.contains("is-free")) return;
+    const origin = list.getBoundingClientRect();
+    const spots = [...list.children].map((item) => {
+      const box = item.getBoundingClientRect();
+      return [item, box.left - origin.left, box.top - origin.top];
+    });
+    // Keep the column's box where it was, so the icons' positions stay measured from the same corner.
+    list.style.width = `${origin.width}px`;
+    list.classList.add("is-free");
+    for (const [item, left, top] of spots) {
+      item.style.left = `${left}px`;
+      item.style.top = `${top}px`;
+    }
+  }
+
+  // Back to the column, gliding there unless the visitor prefers less motion.
+  function cleanUpIcons(animate = true) {
+    const list = desk.querySelector(".icons__list.is-free");
+    if (!list) return;
+    const items = [...list.children];
+    const before = items.map((item) => item.getBoundingClientRect());
+    list.classList.remove("is-free");
+    list.style.removeProperty("width");
+    for (const item of items) item.style.removeProperty("left"), item.style.removeProperty("top");
+    if (!animate || REDUCED.matches) return;
+    items.forEach((item, index) => {
+      const after = item.getBoundingClientRect();
+      const dx = before[index].left - after.left;
+      const dy = before[index].top - after.top;
+      if (!dx && !dy) return;
+      item.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+    });
+  }
+
+  // ---------- Right-click menu on the desktop ----------
+
+  function setUpDesktopMenu() {
+    const items = [
+      { label: "Open About", run: () => openApp("about") },
+      { label: "Open Projects", run: () => openApp("projects") },
+      { label: "Open Resume", run: () => openApp("resume") },
+      null,
+      { label: "Clean Up Icons", run: () => cleanUpIcons() },
+      { label: "Close All Windows", run: closeAll },
+    ];
+    const menu = document.createElement("div");
+    menu.className = "ctxmenu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Desktop");
+    menu.hidden = true;
+    for (const entry of items) {
+      if (!entry) {
+        const line = document.createElement("div");
+        line.className = "ctxmenu__sep";
+        line.setAttribute("role", "separator");
+        menu.append(line);
+        continue;
+      }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ctxmenu__item";
+      button.setAttribute("role", "menuitem");
+      button.tabIndex = -1;
+      button.textContent = entry.label;
+      button.addEventListener("click", () => {
+        hide(false);
+        entry.run();
+      });
+      menu.append(button);
+    }
+    document.body.append(menu);
+    const buttons = [...menu.querySelectorAll(".ctxmenu__item")];
+    let returnFocus = null;
+
+    desk.addEventListener("contextmenu", (event) => {
+      if (!WIDE.matches || event.target.closest("[data-window]")) return;
+      event.preventDefault();
+      show(event.clientX, event.clientY);
+    });
+
+    function show(x, y) {
+      returnFocus = menu.hidden ? document.activeElement : returnFocus;
+      menu.hidden = false;
+      const left = clamp(x, 4, window.innerWidth - menu.offsetWidth - 4);
+      const top = clamp(y, 4, window.innerHeight - menu.offsetHeight - 4);
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+      buttons[0].focus({ preventScroll: true });
+    }
+
+    function hide(restoreFocus = true) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      if (restoreFocus) returnFocus?.focus?.({ preventScroll: true });
+      returnFocus = null;
+    }
+
+    menu.addEventListener("keydown", (event) => {
+      const index = buttons.indexOf(document.activeElement);
+      const go = (next) => {
+        event.preventDefault();
+        buttons[(next + buttons.length) % buttons.length].focus();
+      };
+      if (event.key === "ArrowDown") go(index + 1);
+      else if (event.key === "ArrowUp") go(index - 1);
+      else if (event.key === "Home") go(0);
+      else if (event.key === "End") go(buttons.length - 1);
+      else if (event.key === "Escape") {
+        event.preventDefault();
+        hide();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        hide();
+      }
+    });
+    menu.addEventListener("contextmenu", (event) => event.preventDefault());
+    document.addEventListener("pointerdown", (event) => { if (!menu.contains(event.target)) hide(false); }, true);
+    window.addEventListener("blur", () => hide(false));
+    window.addEventListener("resize", () => hide(false));
+    WIDE.addEventListener("change", () => hide(false));
+  }
+
+  function closeAll() {
+    for (const win of windows.values()) {
+      if (win.classList.contains("is-open") || win.classList.contains("is-minimized")) closeApp(win);
+    }
   }
 
   // ---------- Inside an app: list and write-up ----------

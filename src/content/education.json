@@ -5,7 +5,7 @@
       "name": "Iowa State University",
       "degree": "B.S. Computer Engineering",
       "minor": "Pursuing a minor in Artificial Intelligence",
-      "dates": "8/2026 – Expected 2028",
+      "dates": "Aug 2026 – Expected 2028",
       "activities": [
         "IEEE at Iowa State",
         "Computer Science & Software Engineering Club",
@@ -18,7 +18,7 @@
       "slug": "bits",
       "name": "BITS Pilani, Hyderabad Campus",
       "degree": "B.E. (Hons.) Computer Science, first two years",
-      "dates": "7/2024 – 5/2026",
+      "dates": "Jul 2024 – May 2026",
       "activities": [
         "IEEE Student Branch"
       ],
@@ -49,37 +49,37 @@
       "slug": "mckinsey",
       "name": "McKinsey.org Forward Program",
       "issuer": "McKinsey & Company",
-      "date": "6/2026"
+      "date": "Jun 2026"
     },
     {
       "slug": "h2o",
       "name": "H2O AI Agents: From Theory to Practice",
       "issuer": "H2O.ai",
-      "date": "6/2026"
+      "date": "Jun 2026"
     },
     {
       "slug": "google-genai",
       "name": "Gen AI: Beyond the Chatbot",
       "issuer": "Google",
-      "date": "10/2025"
+      "date": "Oct 2025"
     },
     {
       "slug": "aws-forage",
       "name": "AWS Solutions Architecture Job Simulation",
       "issuer": "Forage",
-      "date": "9/2025"
+      "date": "Sep 2025"
     },
     {
       "slug": "jpmorgan-forage",
       "name": "J.P. Morgan Software Engineering Job Simulation",
       "issuer": "Forage",
-      "date": "9/2025"
+      "date": "Sep 2025"
     },
     {
       "slug": "toefl",
       "name": "TOEFL iBT: 102 / 120",
       "issuer": "ETS",
-      "date": "7/2024"
+      "date": "Jul 2024"
     }
   ]
 }

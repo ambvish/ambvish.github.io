@@ -31,6 +31,15 @@
   <p class="post__pull">{{ block.pull }}</p>
   {%- elif block.formula %}
   <p class="post__formula">{{ block.formula }}</p>
+  {%- elif block.figure %}
+  <figure class="figure">
+    {%- if block.figure.href %}<a href="{{ block.figure.href }}" target="_blank" rel="noopener noreferrer">{% endif -%}
+    <img src="{{ block.figure.src }}" width="{{ block.figure.width }}" height="{{ block.figure.height }}" alt="{{ block.figure.alt }}" loading="lazy" decoding="async">
+    {%- if block.figure.href %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+    {%- if block.figure.caption %}<figcaption>{{ block.figure.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- elif block.button %}
+  <p class="post__cta"><a class="btn" href="{{ block.button.href }}" target="_blank" rel="noopener noreferrer">{{ block.button.label }}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
   {%- elif block.quote %}
   <blockquote class="post__quote"><p>{{ block.quote }}</p></blockquote>
   {%- else %}

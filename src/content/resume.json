@@ -1,17 +1,17 @@
 {
-  "updated": "12/2026",
+  "updated": "Dec 2026",
   "education": [
     {
       "school": "Iowa State University",
       "degree": "B.S. in Computer Engineering, Minor in Artificial Intelligence",
       "location": "Ames, IA",
-      "dates": "8/2026 – Expected 2028"
+      "dates": "Aug 2026 – Expected 2028"
     },
     {
       "school": "BITS Pilani, Hyderabad Campus",
       "degree": "B.E. (Hons.) Computer Science, first two years (2+2 transfer to Iowa State)",
       "location": "Hyderabad, India",
-      "dates": "7/2024 – 5/2026"
+      "dates": "Jul 2024 – May 2026"
     }
   ],
   "experience": [
@@ -20,7 +20,7 @@
       "org": "AI Institute for Resilient Agriculture (AIIRA)",
       "note": "NSF & USDA-Funded",
       "location": "Ames, IA",
-      "dates": "10/2026 – Present",
+      "dates": "Oct 2026 – Present",
       "bullets": [
         "Building vision-language models (VLMs) that guide a robotic arm to harvest saffron, at a <strong>$20M</strong> national AI institute partnered with Carnegie Mellon and NYU; work aimed at publication."
       ]
@@ -30,7 +30,7 @@
       "org": "Hivemind",
       "note": "AI Portfolio Intelligence",
       "location": "Bengaluru, India",
-      "dates": "4/2026 – 10/2026",
+      "dates": "Apr 2026 – Oct 2026",
       "bullets": [
         "Built the core AI behind Iris, a platform showing investors how world events ripple into the stocks they own.",
         "Engineered a knowledge graph linking <strong>11,000+ companies</strong> through <strong>27,000+ relationships</strong> (supply chains, ownership, policy) so Iris can trace hidden risk back to each holding.",
@@ -41,7 +41,7 @@
       "role": "Software Engineering Intern",
       "org": "ApexFlo Labs",
       "location": "Bengaluru, India",
-      "dates": "5/2026 – 7/2026",
+      "dates": "May 2026 – Jul 2026",
       "bullets": [
         "Shipped two AI products from scratch: an LLM-powered IT help desk and a real-time healthcare safety monitor.",
         "Replaced ticket forms with an LLM assistant that classifies and routes requests, on an event-sourced FastAPI/PostgreSQL backend and React/TypeScript app with 4-role access control, validating every model output.",
@@ -53,7 +53,7 @@
       "org": "BITS Pilani, Hyderabad",
       "note": "Computer Vision Surveillance",
       "location": "Hyderabad, India",
-      "dates": "1/2026 – 5/2026",
+      "dates": "Jan 2026 – May 2026",
       "bullets": [
         "Selected for a DRDO-funded defense project recognizing human activity from surveillance video in real time.",
         "Built person detection and tracking with YOLOv11, and trained a temporal convolutional network on NTU RGB+D skeleton data (10K+ sequences, 24 actions) on NVIDIA T4 GPUs."
@@ -64,7 +64,7 @@
       "org": "Uzox",
       "note": "15M Lifetime Users",
       "location": "Remote",
-      "dates": "10/2025 – 2/2026",
+      "dates": "Oct 2025 – Feb 2026",
       "bullets": [
         "Built production backend for one of Discord’s largest music bots, serving <strong>200K+ MAU</strong> and <strong>3M+ streams/week</strong>.",
         "Developed Node.js/Express microservices on Docker and Kubernetes, plus a WebSocket sharding layer with caching and load balancing that kept real-time latency <strong>under 50 ms</strong> at peak traffic."
@@ -105,9 +105,21 @@
     }
   ],
   "skills": [
-    { "label": "Languages", "items": "Python, C++, C, Java, JavaScript, TypeScript, Go, Rust, SQL, Verilog" },
-    { "label": "Frameworks/Data", "items": "Node.js, Express, FastAPI, React, PostgreSQL, MongoDB, Supabase, REST APIs, WebSockets" },
-    { "label": "AI Systems", "items": "LLMs, RAG, agentic AI, knowledge graphs, VLMs, PyTorch, TensorFlow, OpenCV, ONNX, adversarial ML" },
-    { "label": "Cloud/Infra", "items": "AWS, Google Cloud, Docker, Kubernetes, CI/CD, Prometheus, Grafana, Git, Linux, CUDA" }
+    {
+      "label": "Languages",
+      "items": "Python, C++, C, Java, JavaScript, TypeScript, Go, Rust, SQL, Verilog"
+    },
+    {
+      "label": "Frameworks/Data",
+      "items": "Node.js, Express, FastAPI, React, PostgreSQL, MongoDB, Supabase, REST APIs, WebSockets"
+    },
+    {
+      "label": "AI Systems",
+      "items": "LLMs, RAG, agentic AI, knowledge graphs, VLMs, PyTorch, TensorFlow, OpenCV, ONNX, adversarial ML"
+    },
+    {
+      "label": "Cloud/Infra",
+      "items": "AWS, Google Cloud, Docker, Kubernetes, CI/CD, Prometheus, Grafana, Git, Linux, CUDA"
+    }
   ]
 }

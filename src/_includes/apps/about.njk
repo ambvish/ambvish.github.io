@@ -1,4 +1,4 @@
-{# About Me: name with a typing line under it, the story with a photo, then a few tags. Kept short. #}
+{# About Me: name with a typing line under it, the story in short sections with photos, then a few tags. Kept short. #}
 {% from "macros/window.njk" import window with context %}
 {% from "macros/draft.njk" import badge %}
 {% call window({ id: "about", title: "About Me", icon: "about", app: true }) %}
@@ -12,16 +12,19 @@
   </header>
 
   <div class="about__story">
-    {#- Intro paragraphs are trusted HTML from src/_data/site.json (for the inline link). #}
+    {#- Each section: a photo floated beside its paragraph, alternating right and left (src/_data/site.json; trusted HTML for the bold words and the link). #}
+    {%- for section in site.intro.sections %}
     <div class="about__block">
-      <figure class="about__photo">
-        <img src="{{ site.photo }}" width="400" height="500" alt="{{ site.name }}" draggable="false">
+      {%- if section.photo %}
+      <figure class="about__photo about__photo--{{ "right" if loop.index0 % 2 == 0 else "left" }}{% if section.photo.wide %} about__photo--wide{% endif %}">
+        <img src="{{ section.photo.src }}" width="{{ section.photo.width }}" height="{{ section.photo.height }}" alt="{{ section.photo.alt }}" loading="lazy" decoding="async" draggable="false">
+        {%- if section.photo.caption %}<figcaption aria-hidden="true">{{ section.photo.caption }}</figcaption>{% endif %}
       </figure>
-      <p>{{ site.intro.paragraphs[0] | safe }}</p>
-      <p>{{ site.intro.paragraphs[1] | safe }}</p>
+      {%- endif %}
+      {%- for paragraph in section.paragraphs %}
+      <p>{{ paragraph | safe }}</p>
+      {%- endfor %}
     </div>
-    {%- for paragraph in site.intro.paragraphs.slice(2) %}
-    <p>{{ paragraph | safe }}</p>
     {%- endfor %}
     {%- if desk.intro and desk.intro.lookingFor %}
     <p><strong>Looking for:</strong> {{ desk.intro.lookingFor }} {{ badge(desk.intro) }}</p>

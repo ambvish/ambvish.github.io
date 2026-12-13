@@ -881,7 +881,7 @@ kbd {
   margin: 0;
 }
 
-.about__story > :not(:first-child),
+.about__story > * + *,
 .about__block > p + p {
   margin-top: 16px;
 }
@@ -891,25 +891,59 @@ kbd {
   font-weight: 700;
 }
 
+/* Each section clears its photo, so the next one starts below it. */
 .about__block {
   overflow: hidden;
 }
 
+/* Photos sit beside the text, alternating right and left; the caption shows on hover. */
 .about__photo {
-  float: right;
+  position: relative;
   width: 158px;
-  margin: 0 0 8px 16px;
+  margin: 4px 0 12px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: var(--shadow-photo);
 }
 
+.about__photo--right {
+  float: right;
+  margin-left: 16px;
+}
+
+.about__photo--left {
+  float: left;
+  margin-right: 16px;
+}
+
 .about__photo img {
   display: block;
   width: 100%;
-  height: 209px;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+}
+
+.about__photo--wide img {
+  aspect-ratio: 4 / 3;
+}
+
+.about__photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 6px 8px;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.75), transparent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16.25px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.about__photo:hover figcaption {
+  opacity: 1;
 }
 
 .about .pills {
@@ -923,11 +957,6 @@ kbd {
 
   .about__photo {
     width: 42%;
-  }
-
-  .about__photo img {
-    height: auto;
-    aspect-ratio: 3 / 4;
   }
 }
 
@@ -1240,8 +1269,11 @@ kbd {
   resize: none;
 }
 
+/* Like Mail itself: no box around a field you're typing in; the caret shows where you are. */
+.mail__input:focus-visible,
 .mail__body:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--focus);
+  outline: none;
+  box-shadow: none;
 }
 
 .mail__body--static {
@@ -2465,6 +2497,75 @@ html.has-js .apps {
     transform: scale(1.05);
   }
 
+  /* Icons can be dragged anywhere on the desk; "Clean Up Icons" puts them back in the column. */
+  html.has-js .appicon {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html.has-js .icons__list.is-free {
+    position: relative;
+  }
+
+  html.has-js .icons__list.is-free li {
+    position: absolute;
+  }
+
+  html.has-js .icons__list li.is-dragging {
+    z-index: 1;
+    cursor: grabbing;
+  }
+
+  html.has-js .icons__list li.is-dragging .appicon__img {
+    transform: none;
+  }
+
+  /* The desktop's right-click menu. */
+  .ctxmenu {
+    position: fixed;
+    z-index: 9500;
+    width: 196px;
+    padding: 4px 0;
+    overflow: hidden;
+    border: 1px solid var(--window-border);
+    border-radius: 8px;
+    background: var(--window-glass);
+    box-shadow: var(--shadow-window);
+    color: var(--text);
+  }
+
+  .ctxmenu[hidden] {
+    display: none;
+  }
+
+  .ctxmenu__item {
+    display: block;
+    width: 100%;
+    padding: 6px 12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    line-height: 19.5px;
+    text-align: left;
+    cursor: default;
+  }
+
+  .ctxmenu__item:hover,
+  .ctxmenu__item:focus-visible {
+    outline: none;
+    background: var(--accent-strong);
+    color: var(--accent-text);
+  }
+
+  .ctxmenu__sep {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--line);
+  }
+
   /* Windows float on the desk; drag by the title bar, resize from the bottom-right corner. */
   html.has-js .win[data-window] {
     position: absolute;
@@ -2527,3 +2628,38 @@ html.has-js .apps {
     transform: none;
   }
 }
+
+/* ---------- Figures in write-ups and posts ---------- */
+
+.figure {
+  margin: 20px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.figure--narrow {
+  max-width: 460px;
+}
+
+.figure figcaption {
+  margin-top: 6px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.post .post__cta {
+  margin: 4px 0 20px;
+}
+
+.post .post__cta .btn {
+  color: var(--accent-text);
+}
+
