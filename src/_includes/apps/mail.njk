@@ -1,23 +1,25 @@
-{# Mail: looks like a new message addressed to Vishnu. Nothing here is a form and nothing is sent
-   by the site: "Send" opens the visitor's own mail app with the address filled in. #}
+{# Mail: a new message addressed to Vishnu. Nothing is sent by the site and there is no form:
+   "Send" opens the visitor's own mail app with the subject and message filled in (mail.js).
+   Without JavaScript the fields stay hidden and Send is a plain mailto link. #}
 {% from "macros/window.njk" import window with context %}
 {% call window({ id: "mail", title: "Mail", icon: "mail", app: true }) %}
-<div class="mail">
+<div class="mail" data-mail="{{ site.email }}">
   <div class="mail__toolbar">
-    <a class="btn" href="mailto:{{ site.email }}?subject=Let%E2%80%99s%20connect" data-search="Send an email" data-kind="Link">➤ Send</a>
+    <a class="mail__send" href="mailto:{{ site.email }}?subject=Let%E2%80%99s%20connect" data-mail-send data-search="Send an email" data-kind="Link"><span aria-hidden="true">➤</span> Send</a>
     <span class="mail__heading">New Message</span>
   </div>
-  <dl class="mail__fields">
-    <div class="mail__field"><dt>To:</dt><dd>{{ site.name }} <span class="mail__addr">&lt;{{ site.email }}&gt;</span></dd></div>
-    <div class="mail__field"><dt>Subject:</dt><dd class="mail__hint">Let’s connect</dd></div>
-  </dl>
-  <p class="mail__body">Press <strong>Send</strong> to write to me from your own mail app, or reach me on any of these.</p>
-  <p class="mail__chips">
-    <a class="linkbtn" href="mailto:{{ site.email }}" data-copy-email="{{ site.email }}">✉ {{ site.email }}</a>
-    <a class="linkbtn" href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer">⌘ github.com/ambvish<span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a class="linkbtn" href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer">🔗 LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a class="linkbtn" href="{{ site.resume }}" target="_blank" rel="noopener noreferrer">📄 Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
-  </p>
-  <p class="toast" data-email-toast role="status" aria-live="polite" hidden></p>
+  <div class="mail__field"><span class="mail__key">To:</span><span class="mail__value">{{ site.name }} <span class="mail__addr">&lt;{{ site.email }}&gt;</span></span></div>
+  <div class="mail__field" data-mail-js hidden><label class="mail__key" for="mail-from">From:</label><input class="mail__input" id="mail-from" type="email" autocomplete="email" placeholder="your@email.com" data-mail-from></div>
+  <div class="mail__field" data-mail-js hidden><label class="mail__key" for="mail-subject">Subject:</label><input class="mail__input" id="mail-subject" type="text" placeholder="Let’s connect" data-mail-subject></div>
+  <div class="mail__field" data-mail-nojs><span class="mail__key">Subject:</span><span class="mail__value">Let’s connect</span></div>
+  <textarea class="mail__body" aria-label="Message" placeholder="Write your message…" data-mail-body data-mail-js hidden></textarea>
+  <p class="mail__body mail__body--static" data-mail-nojs>Press Send to write to me from your own mail app.</p>
+  <div class="mail__footer">
+    <p class="mail__chips">
+      <a class="chip-link" href="mailto:{{ site.email }}" data-copy-email="{{ site.email }}">✉ {{ site.email }}</a>
+      <a class="chip-link" href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer">⌘ github.com/ambvish<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+    <p class="mail__status" data-mail-status data-email-toast role="status" aria-live="polite" hidden></p>
+  </div>
 </div>
 {% endcall %}

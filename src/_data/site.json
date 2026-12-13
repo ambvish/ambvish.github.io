@@ -14,11 +14,17 @@
   },
   "typing": [
     "Computer Engineering @ Iowa State",
-    "Undergraduate Research Assistant @ AIIRA",
+    "Research Assistant @ AIIRA",
     "Ex-Founding Engineer @ Hivemind",
     "Building AI systems"
   ],
-  "aboutTags": ["📍 Ames, Iowa", "Computer Engineering", "Minor in AI", "AI systems", "Research"],
+  "aboutTags": [
+    "Ames, Iowa",
+    "Computer Engineering",
+    "Minor in AI",
+    "AI systems",
+    "Research"
+  ],
   "intro": {
     "paragraphs": [
       "I’m Vishnu, a Computer Engineering student at Iowa State University, pursuing a minor in AI. I transferred from BITS Pilani after two years of studying Computer Science.",
@@ -27,13 +33,45 @@
     ]
   },
   "apps": [
-    { "id": "about", "label": "About Me", "title": "About Me", "menu": "About" },
-    { "id": "experience", "label": "Experience", "title": "Experience", "menu": "Experience" },
-    { "id": "projects", "label": "Projects", "title": "Projects", "menu": "Projects" },
-    { "id": "research", "label": "Research", "title": "Research", "menu": "Research" },
-    { "id": "resume", "label": "Résumé", "title": "Résumé", "menu": "Résumé" },
-    { "id": "letters", "label": "Letters", "title": "Recommendations" },
-    { "id": "blog", "label": "Blog", "title": "Blog", "menu": "Blog" },
-    { "id": "mail", "label": "Mail", "title": "Mail", "menu": "Contact" }
+    {
+      "id": "about",
+      "label": "About Me",
+      "title": "About Me",
+      "menu": "About"
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "title": "Projects",
+      "menu": "Projects"
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "title": "Research",
+      "menu": "Research"
+    },
+    {
+      "id": "resume",
+      "label": "Resume",
+      "title": "Resume",
+      "menu": "Resume"
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "title": "Mail",
+      "menu": "Contact"
+    },
+    {
+      "id": "blog",
+      "label": "Blog",
+      "title": "Blog"
+    },
+    {
+      "id": "letters",
+      "label": "Letters",
+      "title": "Recommendations"
+    }
   ]
 }

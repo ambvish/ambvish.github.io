@@ -1,3 +1,4 @@
+{# About Me: name with a typing line under it, the story with a photo, then a few tags. Kept short. #}
 {% from "macros/window.njk" import window with context %}
 {% from "macros/draft.njk" import badge %}
 {% call window({ id: "about", title: "About Me", icon: "about", app: true }) %}
@@ -6,16 +7,20 @@
     <span class="avatar" aria-hidden="true">{{ site.initials }}</span>
     <div>
       <h3 class="about__name">{{ site.name }}</h3>
-      <p class="typing" data-typing="{{ site.typing | dump }}"><span class="visually-hidden">{{ site.typing | join(". ") }}</span><span class="typing__text" aria-hidden="true" data-typing-text>{{ site.typing[0] }}</span><span class="typing__caret" aria-hidden="true"></span></p>
+      <p class="typing" data-typing="{{ site.typing | dump }}"><span class="visually-hidden">{{ site.typing | join(". ") }}</span><span class="typing__text" aria-hidden="true" data-typing-text>{{ site.typing[0] }}</span><span class="typing__caret" aria-hidden="true">|</span></p>
     </div>
   </header>
 
   <div class="about__story">
-    <figure class="about__photo">
-      <img src="{{ site.photo }}" width="400" height="500" alt="{{ site.name }}" draggable="false">
-    </figure>
     {#- Intro paragraphs are trusted HTML from src/_data/site.json (for the inline link). #}
-    {%- for paragraph in site.intro.paragraphs %}
+    <div class="about__block">
+      <figure class="about__photo">
+        <img src="{{ site.photo }}" width="400" height="500" alt="{{ site.name }}" draggable="false">
+      </figure>
+      <p>{{ site.intro.paragraphs[0] | safe }}</p>
+      <p>{{ site.intro.paragraphs[1] | safe }}</p>
+    </div>
+    {%- for paragraph in site.intro.paragraphs.slice(2) %}
     <p>{{ paragraph | safe }}</p>
     {%- endfor %}
     {%- if desk.intro and desk.intro.lookingFor %}
@@ -26,56 +31,5 @@
   <ul class="pills" aria-label="At a glance">
     {%- for tag in site.aboutTags %}<li>{{ tag }}</li>{% endfor %}
   </ul>
-
-  <p class="linkrow">
-    <a class="linkbtn" href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer" data-search="GitHub" data-kind="Link">⌘ GitHub<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a class="linkbtn" href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer" data-search="LinkedIn" data-kind="Link">🔗 LinkedIn<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a class="linkbtn" href="mailto:{{ site.email }}" data-copy-email="{{ site.email }}" data-search="Email" data-kind="Link">✉ Email</a>
-    <a class="linkbtn" href="{{ site.resume }}" target="_blank" rel="noopener noreferrer" data-search="Résumé PDF" data-kind="PDF">📄 Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
-  </p>
-  <p class="toast" data-email-toast role="status" aria-live="polite" hidden></p>
-
-  <section class="about__section" aria-labelledby="about-education">
-    <h4 class="label" id="about-education">Education</h4>
-    <ul class="schools">
-      {%- for school in desk.schools %}
-      <li class="school" data-search="{{ school.name }}" data-kind="Education" data-detail="{{ school.degree }}">
-        <img class="school__logo" src="{{ school.logo }}" width="128" height="128" alt="" draggable="false">
-        <div class="school__main">
-          <p class="school__head"><span class="school__name">{{ school.name }}</span><span class="date">{{ school.dates }}{{ badge(school, "dates") }}</span></p>
-          <p class="school__degree">{{ school.degree }}</p>
-          {%- if school.minor %}<p class="school__degree">{{ school.minor }}</p>{% endif %}
-          {%- if school.note %}<p class="school__note">{{ school.note }}</p>{% endif %}
-          <ul class="chips">{% for activity in school.activities %}<li>{{ activity }}</li>{% endfor %}</ul>
-        </div>
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
-
-  <section class="about__section" aria-labelledby="about-skills">
-    <h4 class="label" id="about-skills">Skills</h4>
-    <dl class="skills">
-      {%- for group in desk.skills.groups %}
-      <div class="skills__group">
-        <dt>{{ group.name }}</dt>
-        <dd><ul class="chips">{% for skill in group.items %}<li data-search="{{ skill }}" data-kind="Skill" data-detail="{{ group.name }}">{{ skill }}</li>{% endfor %}</ul></dd>
-      </div>
-      {%- endfor %}
-    </dl>
-  </section>
-
-  <section class="about__section" aria-labelledby="about-certs">
-    <h4 class="label" id="about-certs">Certifications &amp; scores</h4>
-    <ul class="certs">
-      {%- for cert in desk.certifications %}
-      <li class="cert{% if cert.draft %} is-draft{% endif %}" data-search="{{ cert.name }}" data-kind="Certification" data-detail="{{ cert.issuer }}">
-        <span class="cert__name">{{ cert.name }}</span>
-        <span class="cert__issuer">{{ cert.issuer }}</span>
-        <span class="date">{{ cert.date }}{{ badge(cert) }}</span>
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
 </article>
 {% endcall %}

@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0d1123">
+  <meta name="theme-color" content="#0b1220">
   <title>{{ title or site.name }}</title>
   <meta name="description" content="{{ description or site.tagline }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -15,13 +15,15 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/early.js"></script>
   <script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"><div class="sky__aurora"></div><div class="sky__shade"></div></div>
+  <div class="wallpaper" aria-hidden="true"></div>
   <a class="skip-link" href="#desk">Skip to content</a>
   {% include "partials/menubar.njk" %}
   {{ content | safe }}

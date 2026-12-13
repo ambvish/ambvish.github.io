@@ -57,7 +57,8 @@ export default function () {
   // Pages that get their own shareable URL. On the desktop each one opens inside its app's window
   // (app = the window id); without JavaScript the lists link straight to these pages.
   desk.articles = [
-    ...roles.map((item) => ({ kind: "experience", app: "experience", slug: item.slug, title: item.headline, crumb: item.org, item })),
+    // Role write-ups keep their own pages (letters and posts link to them); Back goes to the résumé.
+    ...roles.map((item) => ({ kind: "experience", app: "resume", slug: item.slug, title: item.headline, crumb: item.org, item })),
     ...research.map((item) => ({ kind: "research", app: "research", slug: item.slug, title: item.headline, crumb: item.short, item })),
     ...desk.projects
       .filter((item) => item.sections)

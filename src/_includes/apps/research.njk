@@ -1,27 +1,25 @@
-{# Research: Finder-style, each item shown by its emblem. Click one to read it; Back returns to the grid. #}
+{# Research: Finder-style, like Projects. Each item shows its emblem as a small tile; click one to
+   read it, Back returns to the grid. #}
 {% from "macros/window.njk" import window with context %}
 {% from "macros/draft.njk" import badge %}
 {% call window({ id: "research", title: "Research", icon: "research", app: true }) %}
 <div class="nav nav--finder" data-nav>
   <div class="pathbar">
-    <button class="backbtn backbtn--pill" type="button" data-nav-back>‹ Back</button>
+    <button class="backbtn backbtn--pill" type="button" data-nav-back><svg class="backbtn__chev" viewBox="0 0 8 10" aria-hidden="true" focusable="false"><path d="M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
     <p class="pathbar__path"><span data-nav-root>Research — {{ desk.research | length }} items</span><span class="pathbar__crumb" data-nav-crumb></span></p>
   </div>
   <div class="nav__list">
-    {%- for group, items in desk.research | groupby("group") %}
-    <h3 class="files__group">{{ group }}</h3>
     <ul class="files">
-      {%- for item in items %}
+      {%- for item in desk.research %}
       <li{% if item.draft %} class="is-draft"{% endif %}>
         <a class="file" href="/research/{{ item.slug }}/" data-open-article="research-{{ item.slug }}" data-search="{{ item.title }}" data-kind="Research" data-detail="{{ item.headline }}">
-          <img class="file__icon file__icon--emblem" src="{{ item.image }}" width="240" height="240" alt="" draggable="false">
+          <span class="file__tile"><img src="{{ item.image }}" width="240" height="240" alt="" draggable="false"></span>
           <span class="file__name">{{ item.short }}{{ badge(item, "status") }}</span>
           <span class="file__sub">{{ item.kind }}</span>
         </a>
       </li>
       {%- endfor %}
     </ul>
-    {%- endfor %}
   </div>
   <div class="nav__detail">
     <div class="nav__content" data-nav-content tabindex="-1"></div>

@@ -3,7 +3,7 @@
 {% call window({ id: "blog", title: "Blog", icon: "blog", app: true }) %}
 <div class="nav nav--split nav--notes" data-nav>
   <div class="nav__list sidebar">
-    <p class="sidebar__label">{{ desk.posts | length }} posts</p>
+    <p class="sidebar__label">{{ desk.posts | length }} {{ "post" if desk.posts.length == 1 else "posts" }}</p>
     <ul class="srows">
       {%- for post in desk.posts %}
       <li>

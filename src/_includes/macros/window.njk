@@ -21,7 +21,7 @@
       <button class="light light--minimize" type="button" data-action="minimize" aria-label="Minimize {{ opts.title }}" disabled></button>
       <button class="light light--zoom" type="button" data-action="zoom" aria-label="Zoom {{ opts.title }}" aria-pressed="false" disabled></button>
     </div>
-    <h2 class="win__title" id="{{ opts.id }}-title"><img class="win__icon" src="/assets/img/apps/{{ opts.icon }}.svg" width="16" height="16" alt="" draggable="false">{{ opts.title }}</h2>
+    <h2 class="win__title" id="{{ opts.id }}-title"><img class="win__icon" src="/assets/img/apps/{{ opts.icon }}.png" width="16" height="16" alt="" draggable="false">{{ opts.title }}</h2>
   </header>
   <div class="win__body">
     {{ caller() }}

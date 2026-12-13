@@ -6,8 +6,8 @@
 // Phones: an app opens full screen over the home screen; the red button closes it.
 //
 // Inside Projects and Research a click on an item shows its write-up in the same window, with
-// a Back button. Experience and Blog keep their list beside the open item (list first, then the
-// item, when the window is narrow). Without JavaScript none of this runs: every link is a real page.
+// a Back button. Blog keeps its list beside the open post (list first, then the post, when the
+// window is narrow). Without JavaScript none of this runs: every link is a real page.
 
 const WIDE = window.matchMedia("(min-width: 900px)");
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -15,14 +15,13 @@ const INTERACTIVE = "a, button, input, select, textarea, summary, label";
 
 // Width and height each app opens at (smaller if the screen is).
 const SIZES = {
-  about: [660, 640],
-  experience: [940, 620],
-  projects: [760, 520],
-  research: [720, 500],
-  resume: [760, 660],
-  letters: [680, 620],
-  blog: [900, 600],
-  mail: [600, 470],
+  about: [580, 600],
+  projects: [720, 500],
+  research: [680, 420],
+  resume: [640, 620],
+  mail: [560, 480],
+  blog: [680, 520],
+  letters: [640, 600],
 };
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
@@ -251,7 +250,7 @@ export function initDesktop() {
     }
   }
 
-  // Experience and Blog show their first item beside the list until another is picked.
+  // Blog shows its first post beside the list until another is picked.
   function fillSplit(win) {
     const nav = win.querySelector(".nav--split");
     if (!nav || nav.dataset.current) return;

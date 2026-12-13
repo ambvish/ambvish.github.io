@@ -15,6 +15,7 @@ export function initEmail() {
       mail.href = `mailto:${address}`;
       mail.textContent = "Open in mail app";
       toast.replaceChildren(text, " · ", mail);
+      toast.classList.remove("is-error");
       toast.hidden = false;
       clearTimeout(Number(toast.dataset.timer));
       toast.dataset.timer = String(setTimeout(() => (toast.hidden = true), 10000));

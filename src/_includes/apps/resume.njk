@@ -1,40 +1,32 @@
-{# Résumé: the résumé laid out as a page (from src/content/resume.json), plus a button for the PDF.
+{# Resume: the résumé laid out as a page (from src/content/resume.json), plus a button for the PDF.
    The PDF at /resume.pdf is the public copy with the phone number removed. #}
 {% from "macros/window.njk" import window with context %}
 {% set cv = desk.resume %}
-{% call window({ id: "resume", title: "Résumé", icon: "resume", app: true }) %}
+{% call window({ id: "resume", title: "Resume", icon: "resume", app: true }) %}
 <article class="cv">
   <header class="cv__head">
-    <div>
-      <h3 class="cv__name">{{ site.name }}</h3>
-      <p class="cv__tag">{{ site.typing[0] }}</p>
+    <div class="cv__top">
+      <div class="cv__who">
+        <h3 class="cv__name">{{ site.name }}</h3>
+        <p class="cv__tag">{{ site.typing[0] }}</p>
+      </div>
+      <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener noreferrer" data-search="Resume PDF" data-kind="PDF">View Resume ↗<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
     </div>
-    <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener noreferrer" data-search="Résumé PDF" data-kind="PDF">View Resume ↗<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+    <p class="cv__contact">
+      <span>📍 Ames, IA</span>
+      <a href="mailto:{{ site.email }}" data-copy-email="{{ site.email }}">✉ {{ site.email }}</a>
+      <a href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer">⌘ github.com/ambvish<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/vishnutejaambati<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+    <p class="toast" data-email-toast role="status" aria-live="polite" hidden></p>
   </header>
-  <p class="cv__contact">
-    <span>📍 Ames, IA</span>
-    <a href="mailto:{{ site.email }}" data-copy-email="{{ site.email }}">✉ {{ site.email }}</a>
-    <a href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer">⌘ github.com/ambvish<span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer">🔗 linkedin.com/in/vishnutejaambati<span class="visually-hidden"> (opens in a new tab)</span></a>
-  </p>
-  <p class="toast" data-email-toast role="status" aria-live="polite" hidden></p>
-
-  <section class="cv__section" aria-labelledby="cv-education">
-    <h4 class="label" id="cv-education">Education</h4>
-    {%- for school in cv.education %}
-    <div class="cv__item">
-      <p class="cv__row"><span class="cv__title">{{ school.school }}</span><span class="date">{{ school.dates }}</span></p>
-      <p class="cv__sub">{{ school.degree }} · {{ school.location }}</p>
-    </div>
-    {%- endfor %}
-  </section>
 
   <section class="cv__section" aria-labelledby="cv-experience">
-    <h4 class="label" id="cv-experience">Experience</h4>
+    <h4 class="cv__label" id="cv-experience">Experience</h4>
     {%- for job in cv.experience %}
-    <div class="cv__item">
-      <p class="cv__row"><span class="cv__title">{{ job.role }} <span class="cv__org">· {{ job.org }}</span></span><span class="date">{{ job.dates }}</span></p>
-      <p class="cv__sub">{% if job.note %}{{ job.note }} · {% endif %}{{ job.location }}</p>
+    <div class="cv__item" data-search="{{ job.org }}" data-kind="Experience" data-detail="{{ job.role }}">
+      <div class="cv__row"><h5 class="cv__title">{{ job.role }} <span class="cv__org">· {{ job.org }}</span></h5><span class="cv__date">{{ job.dates }}</span></div>
+      <p class="cv__where">{% if job.note %}{{ job.note }} · {% endif %}{{ job.location }}</p>
       <ul class="cv__bullets">
         {%- for bullet in job.bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
       </ul>
@@ -43,10 +35,10 @@
   </section>
 
   <section class="cv__section" aria-labelledby="cv-research">
-    <h4 class="label" id="cv-research">Research &amp; publications</h4>
+    <h4 class="cv__label" id="cv-research">Research</h4>
     {%- for paper in cv.research %}
     <div class="cv__item">
-      <p class="cv__row"><span class="cv__title">{{ paper.title }}</span><span class="date">{{ paper.venue }}</span></p>
+      <div class="cv__row"><h5 class="cv__title">{{ paper.title }}</h5><span class="cv__date">{{ paper.venue }}</span></div>
       <ul class="cv__bullets">
         {%- for bullet in paper.bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
       </ul>
@@ -55,10 +47,10 @@
   </section>
 
   <section class="cv__section" aria-labelledby="cv-projects">
-    <h4 class="label" id="cv-projects">Projects</h4>
+    <h4 class="cv__label" id="cv-projects">Projects</h4>
     {%- for project in cv.projects %}
     <div class="cv__item">
-      <p class="cv__row"><span class="cv__title">{{ project.title }}</span><span class="date">{{ project.stack }}</span></p>
+      <div class="cv__row"><h5 class="cv__title">{{ project.title }}</h5><span class="cv__date">{{ project.stack }}</span></div>
       <ul class="cv__bullets">
         {%- for bullet in project.bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
       </ul>
@@ -66,13 +58,35 @@
     {%- endfor %}
   </section>
 
+  <section class="cv__section" aria-labelledby="cv-education">
+    <h4 class="cv__label" id="cv-education">Education</h4>
+    {%- for school in cv.education %}
+    <div class="cv__item" data-search="{{ school.school }}" data-kind="Education" data-detail="{{ school.degree }}">
+      <div class="cv__row"><h5 class="cv__title">{{ school.school }}</h5><span class="cv__date">{{ school.dates }}</span></div>
+      <p class="cv__degree">{{ school.degree }}</p>
+      <p class="cv__where">{{ school.location }}</p>
+    </div>
+    {%- endfor %}
+  </section>
+
   <section class="cv__section" aria-labelledby="cv-skills">
-    <h4 class="label" id="cv-skills">Skills</h4>
-    <dl class="cv__skills">
+    <h4 class="cv__label" id="cv-skills">Skills &amp; Certifications</h4>
+    <div class="cv__groups">
       {%- for line in cv.skills %}
-      <div><dt>{{ line.label }}</dt><dd>{{ line.items }}</dd></div>
+      <div class="cv__group">
+        <h5 class="cv__group-name">{{ line.label }}</h5>
+        <ul class="tagchips">{% for skill in line.items.split(", ") %}<li data-search="{{ skill }}" data-kind="Skill" data-detail="{{ line.label }}">{{ skill }}</li>{% endfor %}</ul>
+      </div>
       {%- endfor %}
-    </dl>
+      <div class="cv__group">
+        <h5 class="cv__group-name">Certifications</h5>
+        <ul class="cv__certs">
+          {%- for cert in desk.certifications %}
+          <li class="{% if cert.draft %}is-draft{% endif %}" data-search="{{ cert.name }}" data-kind="Certification" data-detail="{{ cert.issuer }}"><span class="cv__cert-name">{{ cert.name }}</span> <span class="cv__cert-issuer">· {{ cert.issuer }}</span><span class="cv__date">{{ cert.date }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
   </section>
 </article>
 {% endcall %}

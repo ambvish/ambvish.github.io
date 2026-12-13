@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 {#
-  The desktop. Wide screens with JavaScript: an empty desk, app icons down the right edge, a dock at
+  The desktop. Wide screens with JavaScript: the wallpaper, app icons down the right edge, a dock at
   the bottom; each app opens as a window. Phones: a home screen of app icons; apps open full screen.
   Without JavaScript: the icons jump to each app's section, and every app is shown, one after another.
 #}
@@ -15,7 +15,7 @@ layout: layouts/base.njk
   <nav class="icons" aria-label="Apps">
     <ul class="icons__list">
       {%- for app in site.apps %}
-      <li><a class="appicon" href="#{{ app.id }}" data-open-app="{{ app.id }}"><img class="appicon__img" src="/assets/img/apps/{{ app.id }}.svg" width="100" height="100" alt="" draggable="false"><span class="appicon__label">{{ app.label }}</span></a></li>
+      <li><a class="appicon" href="#{{ app.id }}" data-open-app="{{ app.id }}"><img class="appicon__img" src="/assets/img/apps/{{ app.id }}.png" width="256" height="256" alt="" draggable="false"><span class="appicon__label">{{ app.label }}</span></a></li>
       {%- endfor %}
     </ul>
   </nav>
@@ -30,15 +30,15 @@ layout: layouts/base.njk
 <nav class="dock" aria-label="Dock" data-dock hidden>
   <ul class="dock__list">
     {%- for app in site.apps %}
-    <li class="dock__slot"><a class="dock__item" href="#{{ app.id }}" data-open-app="{{ app.id }}" data-dock-item="{{ app.id }}" data-label="{{ app.label }}" aria-label="{{ app.label }}"><img src="/assets/img/apps/{{ app.id }}.svg" width="100" height="100" alt="" draggable="false"><span class="dock__dot" aria-hidden="true"></span></a></li>
+    <li class="dock__slot"><a class="dock__item" href="#{{ app.id }}" data-open-app="{{ app.id }}" data-dock-item="{{ app.id }}" data-label="{{ app.label }}" aria-label="{{ app.label }}"><img src="/assets/img/apps/{{ app.id }}.png" width="256" height="256" alt="" draggable="false"><span class="dock__dot" aria-hidden="true"></span></a></li>
     {%- endfor %}
   </ul>
 </nav>
 
-{# Every write-up, ready to open inside its app's window. #}
-{%- for article in desk.articles %}
+{# Every write-up that opens inside an app's window. (Role write-ups are pages of their own.) #}
+{%- for article in desk.articles %}{% if article.kind != "experience" %}
 {%- set item = article.item %}
 <template id="article-{{ article.kind }}-{{ article.slug }}" data-app="{{ article.app }}" data-crumb="{{ article.crumb }}">
   {% include "partials/article-" + article.kind + ".njk" %}
 </template>
-{%- endfor %}
+{%- endif %}{% endfor %}

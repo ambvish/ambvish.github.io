@@ -3,83 +3,86 @@
   Run `node private/check-contrast.js` after changing a color.
 */
 
+@font-face {
+  font-family: "Geist";
+  src: url("/assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 
-  /* Desktop background: a night sky, indigo to violet, with an aurora band and a warm nebula.
-     The layers are drawn in site.css (.sky); the stars are tiled SVG dots. */
-  --sky-top: #080a20;
-  --sky-violet: #1c1550;
-  --sky-low: #12294a;
-  --sky-floor: #060f18;
-  --aurora-core: rgb(160 255 196 / 0.4);
-  --aurora-green: rgb(78 244 158 / 0.5);
-  --aurora-teal: rgb(50 210 184 / 0.3);
-  --aurora-violet: rgb(156 70 204 / 0.36);
-  --aurora-ray: rgb(130 255 185 / 0.12);
-  --nebula-core: rgb(255 234 196 / 0.2);
-  --nebula-gold: rgb(250 200 128 / 0.26);
-  --nebula-red: rgb(232 66 110 / 0.32);
-  --nebula-blue: rgb(98 92 224 / 0.3);
-  --nebula-violet: rgb(170 70 170 / 0.24);
-  --sky-shade: rgb(6 6 12 / 0.55);       /* soft pockets of near-black between the colours */
-  --sky-shade-soft: rgb(6 6 12 / 0.4);
-  --sky-shade-deep: rgb(4 4 10 / 0.65);
+  /* Desktop: the aurora wallpaper (src/assets/img/wallpaper.jpg) under a light dark wash, so the
+     menu bar and icon labels stay readable. --wall-light is the brightest the washed wallpaper gets
+     behind an icon label (95th percentile, measured at 1440×900, 1280×720 and 390×844), used for
+     contrast checks; the labels also carry a dark text shadow. */
+  --wall: #070a14;
+  --wall-wash-top: rgb(4 6 10 / 0.34);
+  --wall-wash-mid: rgb(4 6 10 / 0.24);
+  --wall-wash-bottom: rgb(4 6 10 / 0.48);
+  --wall-light: #717171;
 
-  /* Menu bar: dark tinted glass over the sky. --menubar is its colour over the top of the sky,
-     used for contrast checks and the browser theme colour; --menubar-glass is what's painted. */
-  --menubar: #0d1123;
-  --menubar-glass: rgb(16 21 36 / 0.62);
-  --menubar-text: #eef0f5;
-  --menubar-hover: rgb(255 255 255 / 0.14);
-
-  /* Desktop icon labels sit right on the sky. */
+  /* Menu bar and dock: dark tinted glass. --menubar is its colour over the wallpaper, used for
+     contrast checks and the browser theme colour; --dark-glass is what's painted. */
+  --menubar: #12161e;
+  --dark-glass: rgb(22 26 34 / 0.72);
+  --dark-glass-solid: #161a22;
+  --menubar-text: #f2f4f8;
+  --menubar-line: rgb(255 255 255 / 0.1);
+  --menubar-hover: rgb(255 255 255 / 0.1);
+  --dock-border: rgb(255 255 255 / 0.16);
+  --dock-dot: #f2f4f8;
+  --tooltip: #161a22;
+  --tooltip-text: #f2f4f8;
   --icon-label: #ffffff;
 
-  /* Dock: dark glass tray, labels in a dark pill above the icon. */
-  --dock-glass: rgb(30 30 38 / 0.5);
-  --dock-border: rgb(255 255 255 / 0.16);
-  --dock-dot: #e9e9ef;
-  --tooltip: #232327;
-  --tooltip-text: #f5f5f7;
-
-  /* Windows: light frosted glass. --window is the glass colour itself; --window-worst is the
-     darkest it gets with the night sky showing through, which is what contrast is checked against. */
-  --window-glass: rgb(246 246 249 / 0.9);
-  --window-bar-glass: rgb(252 252 253 / 0.72);
-  --window: #f6f6f9;
-  --window-worst: #dcdce0;
-  --window-edge: rgb(255 255 255 / 0.55);
-  --window-line: rgb(0 0 0 / 0.09);      /* title bar underline, separators */
-  --panel: rgb(255 255 255 / 0.6);       /* cards, fact sheets and steps inside a window */
-  --panel-border: rgb(0 0 0 / 0.08);
-  --sidebar: rgb(232 232 237 / 0.7);
+  /* Windows: light glass you can see other windows through. --window is the glass colour itself;
+     --window-worst is the darkest it gets over the wallpaper, which is what contrast is checked
+     against. */
+  --window-glass: rgb(250 250 252 / 0.86);
+  --window-bar: rgb(244 244 247 / 0.82);
+  --window: #fafafc;
+  --window-worst: #d7d7d9;
+  --window-border: rgb(0 0 0 / 0.12);
+  --line: rgb(0 0 0 / 0.09);             /* title bar underline, toolbars, separators */
+  --surface: rgb(0 0 0 / 0.05);          /* toolbars, sidebars, chips */
+  --surface-hover: rgb(0 0 0 / 0.08);
+  --scrollbar: rgb(0 0 0 / 0.22);
   --text: #1d1d1f;
-  --text-soft: #36363b;
-  --text-muted: #55555c;
-  --accent: #0853bd;                     /* links, monospace taglines, the bullet dashes */
-  --accent-strong: #0a63e0;              /* buttons and the selected row */
+  --text-muted: #48484d;                 /* body copy */
+  --text-faint: #56565b;                 /* dates, places, labels (a touch darker than macOS, for contrast) */
+  --accent: #0058b8;                     /* links, monospace taglines, company names, bullet dashes */
+  --accent-strong: #0071e3;              /* buttons, Back, the selected row */
   --accent-text: #ffffff;
-  --link-warm: #9a4b00;                  /* links and note numbers in blog posts */
-  --chip: rgb(0 0 0 / 0.06);
-  --chip-border: rgb(0 0 0 / 0.1);
-  --row-hover: rgb(0 0 0 / 0.05);
-  --quote-bar: #b9b9c2;
-  --focus: #0a63e0;
-  --highlight: #0a63e0;
+  --link-warm: #8a4200;                  /* links and note numbers in blog posts */
+  --error: #b3261e;
+  --focus: #0071e3;
+  --highlight: #0071e3;
   --highlight-text: #ffffff;
-  --avatar: #0a63e0;
+  --avatar-from: #0071e3;
+  --avatar: #0a6fdc;
+  --avatar-to: #0a84ff;
   --avatar-text: #ffffff;
+  --avatar-glow: rgb(0 113 227 / 0.22);
 
   /* Traffic lights: always shown */
   --light-close: #ff5f57;
   --light-minimize: #febc2e;
   --light-zoom: #28c840;
-  --light-rim: rgb(0 0 0 / 0.14);
   --light-glyph: rgb(0 0 0 / 0.6);
 
   /* Search palette */
-  --palette: #f6f6f9;
+  --palette: #fafafc;
   --palette-border: rgb(0 0 0 / 0.12);
 
   /* Labels for unconfirmed content (local dev server only) */
@@ -88,25 +91,15 @@
 
   /* Shape and depth */
   --radius-window: 12px;
-  --radius-control: 8px;
-  --shadow-window: 0 24px 70px rgb(0 0 0 / 0.5), 0 2px 10px rgb(0 0 0 / 0.25);
-  --shadow-icon: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
+  --shadow-window: 0 24px 70px -12px rgb(0 0 0 / 0.7), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-photo: 0 4px 14px rgb(0 0 0 / 0.12);
 
-  /* Type */
-  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-md: 0.875rem;
-  --text-base: 0.9375rem;
-  --text-lg: 1rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.75rem;
+  /* Type: Geist and Geist Mono (self-hosted, SIL Open Font License; see /assets/fonts/OFL.txt) */
+  --font-ui: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace, "Apple Color Emoji", "Segoe UI Emoji";
 
   /* Layout */
-  --menubar-h: 1.875rem;
-  --icon-size: 3.25rem;      /* desktop icons */
-  --dock-icon: 3.25rem;     /* dock icons at rest */
-  --gap: 1rem;
+  --menubar-h: 28px;
+  --icon-size: 48px;        /* desktop icons */
+  --dock-icon: 48px;        /* dock icons at rest */
 }

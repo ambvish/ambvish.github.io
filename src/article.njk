@@ -12,11 +12,11 @@ eleventyComputed:
 {#- A write-up on its own page: one window over the desktop. The red button and Back go to its app. -#}
 {% from "macros/window.njk" import window with context %}
 {% set item = article.item %}
-{% set appTitle = { experience: "Experience", research: "Research", projects: "Projects", blog: "Blog" }[article.app] %}
+{% set appTitle = { resume: "Resume", research: "Research", projects: "Projects", blog: "Blog" }[article.app] %}
 <main class="page" id="desk">
   {% call window({ id: "article", title: appTitle, icon: article.app, closeHref: "/#" ~ article.app }) %}
   <div class="pathbar">
-    <a class="backbtn backbtn--pill" href="/#{{ article.app }}">‹ Back</a>
+    <a class="backbtn backbtn--pill" href="/#{{ article.app }}"><svg class="backbtn__chev" viewBox="0 0 8 10" aria-hidden="true" focusable="false"><path d="M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
     <p class="pathbar__path"><span>{{ appTitle }}</span><span class="pathbar__crumb">{{ article.crumb }}</span></p>
   </div>
   <div class="page__content">
