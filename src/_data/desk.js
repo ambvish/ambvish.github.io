@@ -45,29 +45,24 @@ export default function () {
     intro: drafts.intro ? { ...drafts.intro, draft: true } : null,
     roles,
     research,
-    projectFilters: projects.filters,
-    // Each project takes the next of eight cover colors (.cover--0 to .cover--7 in site.css).
-    projects: merge(projects.items, drafts.projects).map((item, i) => ({ ...item, cover: i % 8 })),
+    projects: merge(projects.items, drafts.projects),
     skills: read("skills.json"),
     schools: merge(education.schools, drafts.education),
     certifications: merge(education.certifications, { add: drafts.education?.certifications }),
     letters: read("letters.json"),
     posts: read("writing.json").posts,
+    resume: read("resume.json"),
   };
 
-  // Tags offered in the Experience window's filter, in first-seen order.
-  desk.roleTags = [...new Set(roles.flatMap((role) => role.tags || []))];
-
-  // Pages that get their own shareable URL (and open as windows on the desktop).
+  // Pages that get their own shareable URL. On the desktop each one opens inside its app's window
+  // (app = the window id); without JavaScript the lists link straight to these pages.
   desk.articles = [
-    ...roles.map((item) => ({ kind: "experience", slug: item.slug, title: item.headline, windowTitle: item.org, item })),
-    ...research.map((item) => ({ kind: "research", slug: item.slug, title: item.headline, windowTitle: item.title, item })),
-    // Projects open in a wider window, cover on the left.
+    ...roles.map((item) => ({ kind: "experience", app: "experience", slug: item.slug, title: item.headline, crumb: item.org, item })),
+    ...research.map((item) => ({ kind: "research", app: "research", slug: item.slug, title: item.headline, crumb: item.short, item })),
     ...desk.projects
       .filter((item) => item.sections)
-      .map((item) => ({ kind: "projects", slug: item.slug, title: item.name, windowTitle: item.name, wide: true, item })),
-    // Posts open wide too, with room for sidenotes in the margin.
-    ...desk.posts.map((item) => ({ kind: "writing", slug: item.slug, title: item.title, windowTitle: item.title, wide: true, item })),
+      .map((item) => ({ kind: "projects", app: "projects", slug: item.slug, title: item.name, crumb: item.name, item })),
+    ...desk.posts.map((item) => ({ kind: "writing", app: "blog", slug: item.slug, title: item.title, crumb: item.title, item })),
   ];
 
   return desk;

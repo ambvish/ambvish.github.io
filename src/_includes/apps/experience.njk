@@ -1,0 +1,33 @@
+{# Experience: roles in a sidebar, the selected role's write-up beside it (Mail / Notes style).
+   In a narrow window, or on a phone, the list comes first and a role opens over it with a Back button. #}
+{% from "macros/window.njk" import window with context %}
+{% from "macros/draft.njk" import badge %}
+{% call window({ id: "experience", title: "Experience", icon: "experience", app: true }) %}
+<div class="nav nav--split" data-nav>
+  <div class="nav__list sidebar">
+    <p class="sidebar__label">{{ desk.roles | length }} roles</p>
+    <ul class="srows">
+      {%- for role in desk.roles %}
+      <li{% if role.draft %} class="is-draft"{% endif %}>
+        <a class="srow" href="/experience/{{ role.slug }}/" data-open-article="experience-{{ role.slug }}" data-search="{{ role.org }}{% if role.role %} · {{ role.role }}{% endif %}" data-kind="Experience" data-detail="{{ role.headline }}">
+          {%- if role.image %}
+          <img class="srow__logo" src="{{ role.image }}" width="96" height="96" alt="" draggable="false">
+          {%- else %}
+          <span class="srow__logo srow__logo--text" aria-hidden="true">{{ role.org.slice(0, 2) }}</span>
+          {%- endif %}
+          <span class="srow__main">
+            <span class="srow__title">{{ role.role or role.product }}{{ badge(role, "role") }}</span>
+            <span class="srow__sub">{{ role.org }}</span>
+            <span class="srow__meta">{{ role.dates }}{{ badge(role, "dates") }}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="nav__detail">
+    <button class="backbtn" type="button" data-nav-back>‹ All roles</button>
+    <div class="nav__content" data-nav-content tabindex="-1"></div>
+  </div>
+</div>
+{% endcall %}

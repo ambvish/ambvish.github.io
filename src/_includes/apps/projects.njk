@@ -1,0 +1,27 @@
+{# Projects: a Finder-style grid of folders. Click one and its write-up replaces the grid, with a Back button. #}
+{% from "macros/window.njk" import window with context %}
+{% from "macros/draft.njk" import badge %}
+{% call window({ id: "projects", title: "Projects", icon: "projects", app: true }) %}
+<div class="nav nav--finder" data-nav>
+  <div class="pathbar">
+    <button class="backbtn backbtn--pill" type="button" data-nav-back>‹ Back</button>
+    <p class="pathbar__path"><span data-nav-root>Projects — {{ desk.projects | length }} items</span><span class="pathbar__crumb" data-nav-crumb></span></p>
+  </div>
+  <div class="nav__list">
+    <ul class="files">
+      {%- for project in desk.projects %}
+      <li{% if project.draft %} class="is-draft"{% endif %}>
+        <a class="file" href="/projects/{{ project.slug }}/" data-open-article="projects-{{ project.slug }}" data-search="{{ project.name }}" data-kind="Project" data-detail="{{ project.summary }}">
+          <img class="file__icon" src="/assets/img/apps/folder.svg" width="100" height="80" alt="" draggable="false">
+          <span class="file__name">{{ project.name }}{{ badge(project) }}</span>
+          <span class="file__sub">{{ project.stack[0] }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="nav__detail">
+    <div class="nav__content" data-nav-content tabindex="-1"></div>
+  </div>
+</div>
+{% endcall %}

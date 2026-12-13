@@ -9,12 +9,18 @@ eleventyComputed:
   title: "{{ article.title }} · Vishnuteja Ambati"
   description: "{{ (article.item.lede or article.item.summary or article.item.details[0] or article.item.quote or article.item.headline) | truncate(155) }}"
 ---
+{#- A write-up on its own page: one window over the desktop. The red button and Back go to its app. -#}
 {% from "macros/window.njk" import window with context %}
 {% set item = article.item %}
-<main class="desk desk--single{% if article.wide %} desk--wide{% endif %}" id="desk" data-desk>
-  <h1 class="visually-hidden">{{ article.title }}</h1>
-  {% call window({ id: "article", title: article.windowTitle, active: true }) %}
+{% set appTitle = { experience: "Experience", research: "Research", projects: "Projects", blog: "Blog" }[article.app] %}
+<main class="page" id="desk">
+  {% call window({ id: "article", title: appTitle, icon: article.app, closeHref: "/#" ~ article.app }) %}
+  <div class="pathbar">
+    <a class="backbtn backbtn--pill" href="/#{{ article.app }}">‹ Back</a>
+    <p class="pathbar__path"><span>{{ appTitle }}</span><span class="pathbar__crumb">{{ article.crumb }}</span></p>
+  </div>
+  <div class="page__content">
     {% include "partials/article-" + article.kind + ".njk" %}
-    <p class="article__back"><a href="/#{{ article.kind }}">← Back to the desktop</a></p>
+  </div>
   {% endcall %}
 </main>

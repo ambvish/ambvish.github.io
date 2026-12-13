@@ -1,0 +1,25 @@
+{# Blog: posts listed on the left (Notes style), the open post on the right. Narrow: list first, then the post. #}
+{% from "macros/window.njk" import window with context %}
+{% call window({ id: "blog", title: "Blog", icon: "blog", app: true }) %}
+<div class="nav nav--split nav--notes" data-nav>
+  <div class="nav__list sidebar">
+    <p class="sidebar__label">{{ desk.posts | length }} posts</p>
+    <ul class="srows">
+      {%- for post in desk.posts %}
+      <li>
+        <a class="srow srow--note" href="/writing/{{ post.slug }}/" data-open-article="writing-{{ post.slug }}" data-search="{{ post.title }}" data-kind="Writing" data-detail="{{ post.summary }}">
+          <span class="srow__main">
+            <span class="srow__title">{{ post.title }}</span>
+            <span class="srow__meta"><time datetime="{{ post.dateISO }}">{{ post.date }}</time> · {{ post.summary }}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="nav__detail">
+    <button class="backbtn" type="button" data-nav-back>‹ All posts</button>
+    <div class="nav__content" data-nav-content tabindex="-1"></div>
+  </div>
+</div>
+{% endcall %}

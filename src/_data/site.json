@@ -1,5 +1,6 @@
 {
   "name": "Vishnuteja Ambati",
+  "initials": "VA",
   "handle": "ambvish",
   "tagline": "Computer Engineering at Iowa State · AI systems, research & real-time engineering",
   "location": "Ames, Iowa",
@@ -11,11 +12,28 @@
     "github": "https://github.com/ambvish",
     "linkedin": "https://www.linkedin.com/in/vishnutejaambati/"
   },
+  "typing": [
+    "Computer Engineering @ Iowa State",
+    "Undergraduate Research Assistant @ AIIRA",
+    "Ex-Founding Engineer @ Hivemind",
+    "Building AI systems"
+  ],
+  "aboutTags": ["📍 Ames, Iowa", "Computer Engineering", "Minor in AI", "AI systems", "Research"],
   "intro": {
     "paragraphs": [
       "I’m Vishnu, a Computer Engineering student at Iowa State University, pursuing a minor in AI. I transferred from BITS Pilani after two years of studying Computer Science.",
-      "I’m a Founding Engineer at <a href=\"https://hivemind.inc\" target=\"_blank\" rel=\"noopener noreferrer\">Hivemind<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (opens in a new tab)</span></a>, where I’m building Iris, an AI portfolio-intelligence platform.",
+      "I’m an Undergraduate Research Assistant at the AI Institute for Resilient Agriculture (AIIRA), building vision-language models that guide a robotic arm to harvest saffron. Before that, I was a Founding Engineer at <a href=\"https://hivemind.inc\" target=\"_blank\" rel=\"noopener noreferrer\">Hivemind<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (opens in a new tab)</span></a>, building the core AI behind Iris, an AI portfolio-intelligence platform.",
       "I build software and intelligent systems—from backend infrastructure and system design to distributed systems, real-time computer vision, LLM applications, and AI/ML. I’m interested in building reliable systems that work beyond the prototype and hold up in production."
     ]
-  }
+  },
+  "apps": [
+    { "id": "about", "label": "About Me", "title": "About Me", "menu": "About" },
+    { "id": "experience", "label": "Experience", "title": "Experience", "menu": "Experience" },
+    { "id": "projects", "label": "Projects", "title": "Projects", "menu": "Projects" },
+    { "id": "research", "label": "Research", "title": "Research", "menu": "Research" },
+    { "id": "resume", "label": "Résumé", "title": "Résumé", "menu": "Résumé" },
+    { "id": "letters", "label": "Letters", "title": "Recommendations" },
+    { "id": "blog", "label": "Blog", "title": "Blog", "menu": "Blog" },
+    { "id": "mail", "label": "Mail", "title": "Mail", "menu": "Contact" }
+  ]
 }

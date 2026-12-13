@@ -1,6 +1,6 @@
 /*
   Design tokens: every color, size and spacing value for the site.
-  Run `npm run check:contrast` after changing a color.
+  Run `node private/check-contrast.js` after changing a color.
 */
 
 :root {
@@ -26,106 +26,87 @@
   --sky-shade-soft: rgb(6 6 12 / 0.4);
   --sky-shade-deep: rgb(4 4 10 / 0.65);
 
-  /* Menu bar: tinted glass over the sky. --menubar is its colour over the top of the sky, used for
-     contrast checks and the browser theme colour; --menubar-glass is what the page actually paints. */
+  /* Menu bar: dark tinted glass over the sky. --menubar is its colour over the top of the sky,
+     used for contrast checks and the browser theme colour; --menubar-glass is what's painted. */
   --menubar: #0d1123;
-  --menubar-glass: rgb(16 21 36 / 0.66);
+  --menubar-glass: rgb(16 21 36 / 0.62);
   --menubar-text: #eef0f5;
+  --menubar-hover: rgb(255 255 255 / 0.14);
 
-  /* Windows */
-  --window: #1d1d20;
-  --window-bar: #262629;
-  --window-border: #3b3b41;
-  --window-border-hover: #8a8a90;   /* window edge while the pointer is over it */
-  --badge: #87878d;                 /* the small rounded icon beside each skill */
-  --separator: #2f2f34;
-  --quote-bar: #5a5a62;
-  --control: #38383d;
-  --control-border: #48484e;
-  --control-hover: #444449;
-  --dock: rgb(44 40 36 / 0.55);       /* tinted glass the desk shows through */
-  --dock-border: rgb(255 255 255 / 0.1);
-  --dock-item-border: #46464c;
-  --dock-text: #93939b;                /* muted button labels, brighter on hover */
-  --text: #f2f2f5;
-  --text-soft: #c9c9d0;          /* second line of a row, e.g. the company under a role */
-  --text-muted: #a7a7b0;
-  --link: #7db3ff;
-  --link-warm: #f2b84b;          /* links in Writing posts */
-  --row-hover: rgb(255 255 255 / 0.045);   /* a quiet highlight, inset from the window edges */
-  --focus: #7db3ff;
-  --select-accent: #3478f6;
-  --highlight: #2559c7;
+  /* Desktop icon labels sit right on the sky. */
+  --icon-label: #ffffff;
+
+  /* Dock: dark glass tray, labels in a dark pill above the icon. */
+  --dock-glass: rgb(30 30 38 / 0.5);
+  --dock-border: rgb(255 255 255 / 0.16);
+  --dock-dot: #e9e9ef;
+  --tooltip: #232327;
+  --tooltip-text: #f5f5f7;
+
+  /* Windows: light frosted glass. --window is the glass colour itself; --window-worst is the
+     darkest it gets with the night sky showing through, which is what contrast is checked against. */
+  --window-glass: rgb(246 246 249 / 0.9);
+  --window-bar-glass: rgb(252 252 253 / 0.72);
+  --window: #f6f6f9;
+  --window-worst: #dcdce0;
+  --window-edge: rgb(255 255 255 / 0.55);
+  --window-line: rgb(0 0 0 / 0.09);      /* title bar underline, separators */
+  --panel: rgb(255 255 255 / 0.6);       /* cards, fact sheets and steps inside a window */
+  --panel-border: rgb(0 0 0 / 0.08);
+  --sidebar: rgb(232 232 237 / 0.7);
+  --text: #1d1d1f;
+  --text-soft: #36363b;
+  --text-muted: #55555c;
+  --accent: #0853bd;                     /* links, monospace taglines, the bullet dashes */
+  --accent-strong: #0a63e0;              /* buttons and the selected row */
+  --accent-text: #ffffff;
+  --link-warm: #9a4b00;                  /* links and note numbers in blog posts */
+  --chip: rgb(0 0 0 / 0.06);
+  --chip-border: rgb(0 0 0 / 0.1);
+  --row-hover: rgb(0 0 0 / 0.05);
+  --quote-bar: #b9b9c2;
+  --focus: #0a63e0;
+  --highlight: #0a63e0;
   --highlight-text: #ffffff;
+  --avatar: #0a63e0;
+  --avatar-text: #ffffff;
 
-  /* Traffic lights */
+  /* Traffic lights: always shown */
   --light-close: #ff5f57;
   --light-minimize: #febc2e;
   --light-zoom: #28c840;
-  --light-idle: #4c4c52;
+  --light-rim: rgb(0 0 0 / 0.14);
+  --light-glyph: rgb(0 0 0 / 0.6);
 
-  /* Sticky note */
-  --note: #f8e8a2;              /* warm butter yellow */
-  --note-band: #edd885;         /* the darker strip across the top of the note */
-  --note-key: #fffbe4;          /* the ⌘ K key caps: cream face, gold edge, olive glyph */
-  --note-key-edge: #c9af57;
-  --note-key-text: #5c4f14;
-  --note-text: #1b1807;          /* near-black, a touch warm */
-  --note-link: #1646b0;
-
-  /* Text on certificate posters */
-  --cover-text: #f2f2f5;
-  --cover-muted: #b9bcc3;
-
-  /* Projects: Vishnu's navy / plum / mauve / blush palette, mixed with two sage shades.
-     Covers take eight of these in turn (see .cover--0 to .cover--7 in site.css). */
-  --project-navy: #1d3a4d;
-  --project-navy-deep: #162939;
-  --project-plum: #6a2153;
-  --project-plum-deep: #3f122f;
-  --project-mauve: #b4a7af;
-  --project-blush: #f5e2de;
-  --project-blush-deep: #dfccc5;
-  --project-sage: #4c6b5e;
-  --project-sage-light: #a3c0b0;
-  --project-mist: #f3f6f2;       /* titles on sage */
-  --project-ink: #3f122f;        /* titles on light covers */
-  --project-ink-muted: #4a2a3e;  /* summaries on light covers */
-
-  /* Certificate posters: quieter near-neutrals */
-  --poster-1: #2b3242;
-  --poster-2: #26332f;
-  --poster-3: #35312b;
-  --poster-4: #2b3038;
-  --poster-5: #283436;
-
-  /* Photo on the sticky note */
-  --photo-frame: #ffffff;
-
+  /* Search palette */
+  --palette: #f6f6f9;
+  --palette-border: rgb(0 0 0 / 0.12);
 
   /* Labels for unconfirmed content (local dev server only) */
   --draft: #ffd23f;
   --draft-text: #1b1608;
 
   /* Shape and depth */
-  --radius-window: 10px;
-  --radius-control: 7px;
-  --shadow-window: 0 22px 60px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
-  --shadow-note: 0 18px 40px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.25);
+  --radius-window: 12px;
+  --radius-control: 8px;
+  --shadow-window: 0 24px 70px rgb(0 0 0 / 0.5), 0 2px 10px rgb(0 0 0 / 0.25);
+  --shadow-icon: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
 
   /* Type */
   --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
-  --text-xs: 0.8125rem;
-  --text-sm: 0.875rem;
-  --text-md: 0.9375rem;
-  --text-base: 1rem;
-  --text-lg: 1.0625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1rem;
   --text-xl: 1.25rem;
-  --text-2xl: 1.625rem;
+  --text-2xl: 1.75rem;
 
   /* Layout */
-  --menubar-h: 2.75rem;
+  --menubar-h: 1.875rem;
+  --icon-size: 3.25rem;      /* desktop icons */
+  --dock-icon: 3.25rem;     /* dock icons at rest */
   --gap: 1rem;
 }

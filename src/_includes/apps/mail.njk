@@ -1,0 +1,23 @@
+{# Mail: looks like a new message addressed to Vishnu. Nothing here is a form and nothing is sent
+   by the site: "Send" opens the visitor's own mail app with the address filled in. #}
+{% from "macros/window.njk" import window with context %}
+{% call window({ id: "mail", title: "Mail", icon: "mail", app: true }) %}
+<div class="mail">
+  <div class="mail__toolbar">
+    <a class="btn" href="mailto:{{ site.email }}?subject=Let%E2%80%99s%20connect" data-search="Send an email" data-kind="Link">➤ Send</a>
+    <span class="mail__heading">New Message</span>
+  </div>
+  <dl class="mail__fields">
+    <div class="mail__field"><dt>To:</dt><dd>{{ site.name }} <span class="mail__addr">&lt;{{ site.email }}&gt;</span></dd></div>
+    <div class="mail__field"><dt>Subject:</dt><dd class="mail__hint">Let’s connect</dd></div>
+  </dl>
+  <p class="mail__body">Press <strong>Send</strong> to write to me from your own mail app, or reach me on any of these.</p>
+  <p class="mail__chips">
+    <a class="linkbtn" href="mailto:{{ site.email }}" data-copy-email="{{ site.email }}">✉ {{ site.email }}</a>
+    <a class="linkbtn" href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer">⌘ github.com/ambvish<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a class="linkbtn" href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer">🔗 LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a class="linkbtn" href="{{ site.resume }}" target="_blank" rel="noopener noreferrer">📄 Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+  </p>
+  <p class="toast" data-email-toast role="status" aria-live="polite" hidden></p>
+</div>
+{% endcall %}

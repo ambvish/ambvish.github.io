@@ -1,6 +1,7 @@
 {# Short quotes from letters of recommendation, published with each professor's permission. #}
 {% from "macros/window.njk" import window with context %}
-{% call window({ id: "letters", title: "Recommendations", startClosed: true }) %}
+{% call window({ id: "letters", title: "Recommendations", icon: "letters", app: true }) %}
+<div class="letters">
   <p class="letters__intro">Excerpts from letters of recommendation, quoted with each professor's permission.</p>
   {%- for letter in desk.letters %}
   <section class="letter" aria-labelledby="letter-{{ letter.slug }}">
@@ -42,4 +43,5 @@
     </dl>
   </section>
   {%- endfor %}
+</div>
 {% endcall %}

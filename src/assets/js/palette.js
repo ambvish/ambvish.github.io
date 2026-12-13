@@ -1,11 +1,11 @@
 // Search palette (⌘K / Ctrl+K, or the magnifier in the menu bar).
-// It searches what's already on the page: every window plus anything marked with data-search.
+// It searches what's already on the page: every app plus anything marked with data-search.
 // Results are built with textContent, never as HTML.
 
 const LIMIT = 12;
 
 // When two results match equally well, prefer the one that opens the most useful view.
-const KIND_WEIGHT = { Window: 0.6, PDF: 0.55, Link: 0.55, Experience: 0.5, Research: 0.5, Recommendation: 0.45, Project: 0.45, Education: 0.3, Certification: 0.2, Skill: 0.1 };
+const KIND_WEIGHT = { App: 0.6, PDF: 0.55, Link: 0.55, Experience: 0.5, Research: 0.5, Recommendation: 0.45, Project: 0.45, Education: 0.3, Certification: 0.2, Skill: 0.1 };
 
 export function initPalette(desktop) {
   const dialog = document.querySelector("[data-palette]");
@@ -63,10 +63,13 @@ export function initPalette(desktop) {
   }
 
   function entries() {
-    const items = [];
-    for (const win of document.querySelectorAll("[data-window]:not([data-ephemeral])")) {
-      items.push({ title: win.dataset.title, kind: "Window", detail: "", run: () => desktop?.open(win) });
-    }
+    // The apps first (listed on the palette itself, so they show on every page), then anything marked data-search.
+    const items = JSON.parse(dialog.dataset.apps || "[]").map((app) => ({
+      title: app.title,
+      kind: "App",
+      detail: app.label,
+      run: () => (desktop?.has(app.id) ? desktop.open(app.id) : (location.href = `/#${app.id}`)),
+    }));
     for (const element of document.querySelectorAll("[data-search]")) {
       items.push({
         title: element.dataset.search,
@@ -83,7 +86,7 @@ export function initPalette(desktop) {
     const all = entries();
     const matches = query
       ? all.filter((entry) => `${entry.title} ${entry.kind} ${entry.detail}`.toLowerCase().includes(query))
-      : all.filter((entry) => entry.kind === "Window");
+      : all.filter((entry) => entry.kind === "App");
     results = matches.sort((a, b) => rank(b, query) - rank(a, query)).slice(0, LIMIT);
     selected = 0;
 
@@ -143,14 +146,15 @@ export function initPalette(desktop) {
     entry.run();
   }
 
-  // Go to a search result: open its article, follow its link, or bring up its window and point at it.
+  // Go to a search result: open its write-up, follow its link, or open its app and point at it.
   function reveal(element) {
     if (element.dataset.openArticle) {
-      if (desktop?.isWide()) desktop.openArticle(element.dataset.openArticle);
-      else location.href = element.href;
+      if (!desktop?.openArticle(element.dataset.openArticle)) location.href = element.href;
       return;
     }
     if (element.matches("[data-copy-email]")) {
+      const app = element.closest("[data-app]");
+      if (app) desktop?.open(app.id);
       element.click();
       return;
     }
@@ -159,11 +163,8 @@ export function initPalette(desktop) {
       else location.href = element.href;
       return;
     }
-    const win = element.closest("[data-window]");
-    if (win) desktop?.open(win);
-    const folder = element.closest("details");
-    if (folder) folder.open = true;
-    element.hidden = false;
+    const app = element.closest("[data-app]");
+    if (app) desktop?.open(app.id);
     element.scrollIntoView({ block: "center" });
     element.classList.remove("is-found");
     void element.offsetWidth;

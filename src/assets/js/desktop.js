@@ -1,179 +1,210 @@
-// The desktop: windows come to the front when clicked, drag by their title bar (the sticky note
-// drags from anywhere), and the traffic lights close, minimize (roll up) and zoom them.
-// Closed windows wait in the dock at the bottom; click one to bring it back.
-// Experience, research and project items open as their own windows.
-// Under 900px wide none of this runs: windows simply stack and links go to real pages.
+// The desktop. Apps open from the desktop icons, the dock or the menu bar.
+//
+// Wide screens (900px and up): each app is a window. Drag it by its title bar; the red button
+// closes it, yellow minimizes it to the dock, green zooms it to fill the desk. The dock shows a
+// dot under every app that's running, and the menu bar highlights the app in front.
+// Phones: an app opens full screen over the home screen; the red button closes it.
+//
+// Inside Projects and Research a click on an item shows its write-up in the same window, with
+// a Back button. Experience and Blog keep their list beside the open item (list first, then the
+// item, when the window is narrow). Without JavaScript none of this runs: every link is a real page.
 
 const WIDE = window.matchMedia("(min-width: 900px)");
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
 const INTERACTIVE = "a, button, input, select, textarea, summary, label";
 
-let zTop = 20;
-let articlesOpened = 0;
+// Width and height each app opens at (smaller if the screen is).
+const SIZES = {
+  about: [660, 640],
+  experience: [940, 620],
+  projects: [760, 520],
+  research: [720, 500],
+  resume: [760, 660],
+  letters: [680, 620],
+  blog: [900, 600],
+  mail: [600, 470],
+};
 
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 
 export function initDesktop() {
-  const desk = document.querySelector("[data-desk]");
+  const desk = document.querySelector("[data-desktop]");
   if (!desk) return null;
   const dock = document.querySelector("[data-dock]");
+  const windows = new Map([...desk.querySelectorAll("[data-window]")].map((win) => [win.id, win]));
+  let zTop = 10;
+  let placedCount = 0;
 
-  for (const win of desk.querySelectorAll("[data-window]")) setUp(win);
-  applyMode();
-  WIDE.addEventListener("change", applyMode);
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      makeRoomForNote();
-      renderDock();
-    }, 150);
-  });
+  if (dock) dock.hidden = false;
+  for (const win of windows.values()) setUp(win);
   document.addEventListener("click", onClick);
   document.addEventListener("keydown", onKeydown);
+  WIDE.addEventListener("change", sync);
 
-  // A link such as /#projects opens that window.
-  if (location.hash) {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target?.matches("[data-window]")) openWindow(target);
+  // A link such as /#projects (the Back link on a write-up page) opens that app.
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  if (windows.has(fromHash)) {
+    openApp(fromHash);
+    history.replaceState(null, "", location.pathname + location.search);
   }
+  sync();
 
-  return { open: openWindow, openArticle, isWide: () => WIDE.matches };
+  return { open: openApp, openArticle, has: (id) => windows.has(id) };
 
-  // Switch between the desktop (wide screens) and the stacked phone layout.
-  function applyMode() {
-    for (const win of desk.querySelectorAll("[data-window]")) prepare(win);
-    makeRoomForNote();
-    renderDock();
-  }
-
-  // One button per closed window, in page order.
-  function renderDock() {
-    if (!dock) return;
-    const closed = WIDE.matches
-      ? [...desk.querySelectorAll("[data-window]:not([data-ephemeral])")].filter(
-          (win) => win.hidden && win.querySelector('[data-action="close"]'),
-        )
-      : [];
-    dock.replaceChildren(
-      ...closed.map((win) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "dock__item";
-        button.dataset.openWindow = win.id;
-        button.textContent = win.dataset.title;
-        return button;
-      }),
-    );
-    dock.hidden = closed.length === 0;
-  }
-
-  // The sticky note grows with its text. Keep the window below it (Skills) clear of the note:
-  // move it down if there's room; on short screens, put it in the dock instead.
-  // Once a visitor moves, closes or opens it themselves, it's left alone.
-  function makeRoomForNote() {
-    const note = document.getElementById("note");
-    const below = document.getElementById("skills");
-    if (!WIDE.matches || !note || !below || "moved" in below.dataset || "opened" in below.dataset) return;
-    if ("autoClosed" in below.dataset) {
-      below.hidden = false;
-      delete below.dataset.autoClosed;
-    }
-    if (below.hidden) return;
-    for (const property of ["top", "height"]) below.style.removeProperty(property);
-    const clearance = note.offsetTop + note.offsetHeight + 16;
-    if (below.offsetTop >= clearance) return;
-    const room = desk.clientHeight - clearance - 16;
-    if (room >= 180) {
-      below.style.top = `${clearance}px`;
-      below.style.height = `${room}px`;
-    } else {
-      below.hidden = true;
-      below.dataset.autoClosed = "";
-    }
-  }
-
-  function prepare(win) {
-    const wide = WIDE.matches;
-    for (const button of win.querySelectorAll("[data-action]")) button.disabled = !wide;
-    const body = win.querySelector(".window__body");
-    const title = win.querySelector(".window__title");
-    if (body && title) {
-      if (wide) {
-        // Lets keyboard users scroll a window's contents.
-        body.tabIndex = 0;
-        body.setAttribute("role", "region");
-        body.setAttribute("aria-labelledby", title.id);
-      } else {
-        body.removeAttribute("tabindex");
-        body.removeAttribute("role");
-        body.removeAttribute("aria-labelledby");
-      }
-    }
-    if (wide) {
-      if ("startClosed" in win.dataset && !("opened" in win.dataset)) win.hidden = true;
-    } else {
-      win.hidden = false;
-      win.classList.remove("is-zoomed", "is-shaded");
-      for (const property of ["top", "left", "right", "width", "height", "z-index"]) win.style.removeProperty(property);
-    }
-  }
+  // ---------- Windows ----------
 
   function setUp(win) {
-    win.addEventListener("pointerdown", () => focusWindow(win));
-    win.addEventListener("focusin", () => focusWindow(win));
-
     for (const button of win.querySelectorAll("[data-action]")) {
+      button.disabled = false;
       button.addEventListener("click", () => {
         const action = button.dataset.action;
-        if (action === "close") closeWindow(win);
-        if (action === "minimize") toggle(win, "is-shaded", button);
-        if (action === "zoom") toggle(win, "is-zoomed", button);
+        if (action === "close") closeApp(win);
+        if (action === "minimize") minimizeApp(win);
+        if (action === "zoom") toggleZoom(win, button);
       });
     }
-
-    const handle = win.matches("[data-drag-handle]") ? win : win.querySelector("[data-drag-handle]");
+    win.addEventListener("pointerdown", () => bringToFront(win));
+    win.addEventListener("focusin", () => bringToFront(win));
+    const handle = win.querySelector("[data-drag-handle]");
     if (handle) enableDrag(win, handle);
+    // The window's contents can be scrolled from the keyboard.
+    const body = win.querySelector(".win__body");
+    if (body && !body.querySelector("[data-nav]")) body.tabIndex = 0;
   }
 
-  function toggle(win, className, button) {
-    const on = win.classList.toggle(className);
+  function openApp(id) {
+    const win = windows.get(id);
+    if (!win) return false;
+    const wasOpen = win.classList.contains("is-open");
+    win.classList.remove("is-minimized");
+    win.classList.add("is-open");
+    if (WIDE.matches && !("placed" in win.dataset)) place(win);
+    if (!wasOpen && !REDUCED.matches) {
+      win.classList.remove("is-opening");
+      void win.offsetWidth;
+      win.classList.add("is-opening");
+      win.addEventListener("animationend", () => win.classList.remove("is-opening"), { once: true });
+    }
+    fillSplit(win);
+    bringToFront(win, true);
+    win.focus({ preventScroll: true });
+    sync();
+    return true;
+  }
+
+  function closeApp(win) {
+    win.classList.remove("is-open", "is-minimized", "is-zoomed", "is-active");
+    win.querySelector('[data-action="zoom"]')?.setAttribute("aria-pressed", "false");
+    for (const nav of win.querySelectorAll(".nav--finder")) showList(nav, false);
+    sync();
+    focusFront() || focusLauncher(win.id);
+  }
+
+  function minimizeApp(win) {
+    if (!WIDE.matches) return closeApp(win);
+    win.classList.remove("is-open", "is-active");
+    win.classList.add("is-minimized");
+    sync();
+    focusFront() || focusLauncher(win.id);
+  }
+
+  function toggleZoom(win, button) {
+    if (!WIDE.matches) return;
+    const on = win.classList.toggle("is-zoomed");
     button.setAttribute("aria-pressed", String(on));
+  }
+
+  // First open on a wide screen: centred in the free space (left of the icons, above the dock),
+  // each further window a little lower and to the right.
+  function place(win) {
+    const [w, h] = SIZES[win.id] || [700, 560];
+    const area = freeArea();
+    const width = Math.min(w, area.width - 24);
+    const height = Math.min(h, area.height - 16);
+    const step = (placedCount++ % 5) * 28;
+    const left = clamp(area.left + (area.width - width) / 2 - 56 + step, 8, area.left + area.width - width);
+    const top = clamp(area.top + (area.height - height) / 3 + step, 8, area.top + area.height - height);
+    Object.assign(win.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px` });
+    win.dataset.placed = "";
+  }
+
+  function freeArea() {
+    const icons = desk.querySelector(".icons");
+    const right = icons ? icons.offsetLeft : desk.clientWidth;
+    const dockTop = dock && !dock.hidden ? dock.getBoundingClientRect().top - desk.getBoundingClientRect().top : desk.clientHeight;
+    return { left: 0, top: 0, width: Math.max(320, right - 8), height: Math.max(240, dockTop - 10) };
+  }
+
+  function bringToFront(win, force = false) {
+    if (!win.classList.contains("is-open")) return;
+    const current = desk.querySelector("[data-window].is-active");
+    if (current === win && !force) return;
+    if (current !== win) current?.classList.remove("is-active");
+    win.classList.add("is-active");
+    zTop += 1;
+    win.style.zIndex = String(zTop);
+    sync();
+  }
+
+  function frontmost() {
+    return [...windows.values()]
+      .filter((win) => win.classList.contains("is-open"))
+      .sort((a, b) => (Number(b.style.zIndex) || 0) - (Number(a.style.zIndex) || 0))[0];
+  }
+
+  function focusFront() {
+    const next = frontmost();
+    if (!next) return false;
+    bringToFront(next, true);
+    next.focus({ preventScroll: true });
+    return true;
+  }
+
+  // Hand focus back to the icon that opens this app (the dock on wide screens, the home screen on phones).
+  function focusLauncher(id) {
+    const selector = WIDE.matches ? `[data-dock-item="${id}"]` : `.icons [data-open-app="${id}"]`;
+    document.querySelector(selector)?.focus({ preventScroll: true });
+  }
+
+  // Dock dots, the highlighted menu item, and the phone's "an app is open" state.
+  function sync() {
+    const front = frontmost();
+    for (const [id, win] of windows) {
+      const running = win.classList.contains("is-open") || win.classList.contains("is-minimized");
+      document.querySelector(`[data-dock-item="${id}"]`)?.classList.toggle("is-running", running);
+      const menu = document.querySelector(`[data-menu="${id}"]`);
+      if (menu) {
+        if (win === front) menu.setAttribute("aria-current", "true");
+        else menu.removeAttribute("aria-current");
+      }
+    }
+    document.documentElement.classList.toggle("app-open", !WIDE.matches && Boolean(front));
   }
 
   function enableDrag(win, handle) {
     handle.addEventListener("pointerdown", (event) => {
       if (!WIDE.matches || event.button !== 0 || win.classList.contains("is-zoomed")) return;
       if (event.target.closest(INTERACTIVE)) return;
-
       const startX = event.clientX;
       const startY = event.clientY;
       const startLeft = win.offsetLeft;
       const startTop = win.offsetTop;
-      let dragged = false;
       handle.setPointerCapture(event.pointerId);
       event.preventDefault();
+      win.classList.add("is-dragging");
 
       const move = (moveEvent) => {
-        const dx = moveEvent.clientX - startX;
-        const dy = moveEvent.clientY - startY;
-        if (!dragged && Math.hypot(dx, dy) < 3) return;
-        if (!dragged) {
-          dragged = true;
-          win.dataset.moved = "";
-          win.classList.add("is-dragging");
-        }
-        // Keep at least part of the window, including its title bar, on the desk.
-        const left = clamp(startLeft + dx, 80 - win.offsetWidth, desk.clientWidth - 80);
-        const top = clamp(startTop + dy, 0, desk.clientHeight - 48);
-        place(win, left, top);
+        // Keep the title bar on the desk.
+        const left = clamp(startLeft + moveEvent.clientX - startX, 100 - win.offsetWidth, desk.clientWidth - 100);
+        const top = clamp(startTop + moveEvent.clientY - startY, 0, desk.clientHeight - 44);
+        win.style.left = `${left}px`;
+        win.style.top = `${top}px`;
       };
       const stop = () => {
         handle.removeEventListener("pointermove", move);
         handle.removeEventListener("pointerup", stop);
         handle.removeEventListener("pointercancel", stop);
         win.classList.remove("is-dragging");
-        // A plain click on a window that's mostly below the edge brings it up.
-        if (!dragged && win.offsetTop > desk.clientHeight - win.offsetHeight / 2) bringIntoView(win);
       };
       handle.addEventListener("pointermove", move);
       handle.addEventListener("pointerup", stop);
@@ -181,130 +212,91 @@ export function initDesktop() {
     });
   }
 
-  function place(win, left, top) {
-    win.style.left = `${left}px`;
-    win.style.top = `${top}px`;
-    win.style.right = "auto";
-  }
+  // ---------- Inside an app: list and write-up ----------
 
-  // A window tucked mostly below the bottom edge slides up so all of it can be seen.
-  function bringIntoView(win) {
-    const maxTop = desk.clientHeight - win.offsetHeight - 16;
-    if (win.offsetTop > maxTop) place(win, win.offsetLeft, Math.max(16, maxTop));
-  }
-
-  function focusWindow(win) {
-    if (!WIDE.matches) return;
-    const current = desk.querySelector("[data-window].is-active");
-    if (current === win) return;
-    current?.classList.remove("is-active");
-    win.classList.add("is-active");
-    zTop += 1;
-    win.style.zIndex = String(zTop);
-  }
-
-  function openWindow(target) {
-    const win = typeof target === "string" ? document.getElementById(target) : target;
+  // Opens a write-up (a <template id="article-…">) inside its app's window.
+  function openArticle(key) {
+    const template = document.getElementById(`article-${key}`);
+    const win = template && windows.get(template.dataset.app);
     if (!win) return false;
-    win.dataset.opened = "";
-    win.hidden = false;
-    win.classList.remove("is-shaded");
-    win.querySelector('[data-action="minimize"]')?.setAttribute("aria-pressed", "false");
-    if (WIDE.matches) {
-      bringIntoView(win);
-      focusWindow(win);
-      win.focus({ preventScroll: true });
-    } else {
-      win.scrollIntoView({ block: "start" });
-      win.focus({ preventScroll: true });
-    }
-    renderDock();
+    openApp(win.id);
+    showArticle(win.querySelector("[data-nav]"), key, true);
     return true;
   }
 
-  function closeWindow(win) {
-    win.classList.remove("is-active");
-    if ("ephemeral" in win.dataset) win.remove();
-    else win.hidden = true;
-    renderDock();
+  function showArticle(nav, key, moveFocus) {
+    const template = document.getElementById(`article-${key}`);
+    if (!nav || !template) return;
+    const content = nav.querySelector("[data-nav-content]");
+    content.replaceChildren(template.content.cloneNode(true));
+    nav.dataset.current = key;
+    nav.classList.add("is-detail");
+    const crumb = nav.querySelector("[data-nav-crumb]");
+    if (crumb) crumb.textContent = template.dataset.crumb;
+    for (const link of nav.querySelectorAll(".nav__list [data-open-article]")) {
+      if (link.dataset.openArticle === key) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    for (const scroller of [nav.querySelector(".nav__detail"), nav.closest(".win__body")]) if (scroller) scroller.scrollTop = 0;
+    if (moveFocus) content.focus({ preventScroll: true });
+  }
 
-    // Hand focus to whichever window is now on top.
-    const next = [...desk.querySelectorAll("[data-window]:not([hidden])")].sort(
-      (a, b) => (Number(getComputedStyle(b).zIndex) || 0) - (Number(getComputedStyle(a).zIndex) || 0),
-    )[0];
-    if (next) {
-      focusWindow(next);
-      next.focus({ preventScroll: true });
+  function showList(nav, moveFocus = true) {
+    nav.classList.remove("is-detail");
+    const crumb = nav.querySelector("[data-nav-crumb]");
+    if (crumb) crumb.textContent = "";
+    if (moveFocus) {
+      const current = nav.querySelector(`.nav__list [data-open-article="${nav.dataset.current}"]`);
+      current?.focus({ preventScroll: false });
     }
   }
 
-  // Opens an experience or research article (from a <template> on the page) in its own window.
-  function openArticle(key) {
-    const id = `window-${key}`;
-    const existing = document.getElementById(id);
-    if (existing) return openWindow(existing);
-
-    const source = document.getElementById(`article-${key}`);
-    const frame = document.getElementById("window-frame");
-    if (!source || !frame) return false;
-
-    const win = frame.content.firstElementChild.cloneNode(true);
-    const title = source.dataset.title;
-    const heading = win.querySelector(".window__title");
-    win.id = id;
-    win.dataset.title = title;
-    heading.id = `${id}-title`;
-    heading.textContent = title;
-    win.setAttribute("aria-labelledby", heading.id);
-    for (const button of win.querySelectorAll("[data-action]")) {
-      button.setAttribute("aria-label", `${button.dataset.label} ${title}`);
+  // Experience and Blog show their first item beside the list until another is picked.
+  function fillSplit(win) {
+    const nav = win.querySelector(".nav--split");
+    if (!nav || nav.dataset.current) return;
+    const first = nav.querySelector(".nav__list [data-open-article]");
+    if (first) {
+      showArticle(nav, first.dataset.openArticle, false);
+      nav.classList.remove("is-detail");
+      // In a narrow window only the list shows, so nothing in it should look selected yet.
+      if (!nav.querySelector(".nav__detail").offsetParent) first.removeAttribute("aria-current");
     }
-    win.querySelector("[data-page-link]").href = source.dataset.href;
-    win.querySelector(".window__body").append(source.content.cloneNode(true));
-
-    desk.append(win);
-    setUp(win);
-    prepare(win);
-
-    // Open near the middle, each new one a little further down and to the right.
-    // Projects get a wider window for their cover-and-story layout.
-    const step = articlesOpened++ % 6;
-    const wide = "wide" in source.dataset;
-    const width = Math.min(wide ? 960 : 760, desk.clientWidth * (wide ? 0.74 : 0.58));
-    const height = Math.min(wide ? 700 : 680, desk.clientHeight * (wide ? 0.86 : 0.8));
-    win.style.width = `${width}px`;
-    win.style.height = `${height}px`;
-    place(win, Math.max(16, (desk.clientWidth - width) / 2 + step * 28), 36 + step * 28);
-    return openWindow(win);
   }
+
+  // ---------- Clicks and keys ----------
 
   function onClick(event) {
-    if (!WIDE.matches || event.defaultPrevented) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    const opener = event.target.closest("[data-open-window]");
-    if (opener && document.getElementById(opener.dataset.openWindow)) {
+    const opener = event.target.closest("[data-open-app]");
+    if (opener && windows.has(opener.dataset.openApp)) {
       event.preventDefault();
-      openWindow(opener.dataset.openWindow);
+      openApp(opener.dataset.openApp);
       return;
     }
 
-    // A plain click on an article row opens it as a window; modified clicks follow the link.
-    const row = event.target.closest("[data-open-article]");
-    const canOpen = row && document.getElementById(`article-${row.dataset.openArticle}`);
-    if (canOpen && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    const back = event.target.closest("[data-nav-back]");
+    if (back) {
       event.preventDefault();
-      openArticle(row.dataset.openArticle);
+      showList(back.closest("[data-nav]"));
+      return;
+    }
+
+    const link = event.target.closest("[data-open-article]");
+    if (link && document.getElementById(`article-${link.dataset.openArticle}`)) {
+      event.preventDefault();
+      openArticle(link.dataset.openArticle);
     }
   }
 
   // Esc closes the window you're in (a search box with text in it clears first).
   function onKeydown(event) {
-    if (event.key !== "Escape" || !WIDE.matches || event.defaultPrevented) return;
-    if (document.querySelector("dialog[open]")) return;
-    const win = document.activeElement?.closest?.("[data-window]");
-    if (!win || !win.querySelector('[data-action="close"]')) return;
+    if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (event.target.matches?.("input") && event.target.value) return;
+    const win = document.activeElement?.closest?.("[data-window].is-open") || frontmost();
+    if (!win) return;
     event.preventDefault();
-    closeWindow(win);
+    closeApp(win);
   }
 }

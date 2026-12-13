@@ -1,22 +1,29 @@
 {#
-  A desktop window. Import with context so toolbars can read site data:
+  A window: title bar with the red / yellow / green buttons (always shown), the app's icon and title,
+  then the body.
     {% from "macros/window.njk" import window with context %}
-    {% call window({ id: "experience", title: "Experience", tools: "experience" }) %} ...body... {% endcall %}
-  Options: id, title, tools (a file in _includes/tools/), active, startClosed (closed on the desktop until opened).
-  The traffic-light buttons start disabled; desktop.js enables them when the desktop is running.
+    {% call window({ id: "projects", title: "Projects", icon: "projects" }) %} ...body... {% endcall %}
+  Options:
+    id, title, icon   the app (icon is a file in /assets/img/apps/)
+    app               true for desktop apps: hidden until opened, then draggable (desktop.js)
+    closeHref         on a standalone page, the red button is a link back to the desktop
+  The buttons start disabled; desktop.js turns them on when the desktop is running.
 #}
 {% macro window(opts) %}
-<section class="window{% if opts.active %} is-active{% endif %}" id="{{ opts.id }}" data-window data-title="{{ opts.title }}"{% if opts.startClosed %} data-start-closed{% endif %} tabindex="-1" aria-labelledby="{{ opts.id }}-title">
-  <div class="window__bar" data-drag-handle>
-    <div class="window__lights">
+<section class="win{% if not opts.app %} win--page{% endif %}" id="{{ opts.id }}"{% if opts.app %} data-window data-app="{{ opts.id }}"{% endif %} data-title="{{ opts.title }}" tabindex="-1" aria-labelledby="{{ opts.id }}-title">
+  <header class="win__bar"{% if opts.app %} data-drag-handle{% endif %}>
+    <div class="win__lights">
+      {%- if opts.closeHref %}
+      <a class="light light--close" href="{{ opts.closeHref }}" aria-label="Close {{ opts.title }} and go back to the desktop"></a>
+      {%- else %}
       <button class="light light--close" type="button" data-action="close" aria-label="Close {{ opts.title }}" disabled></button>
-      <button class="light light--minimize" type="button" data-action="minimize" aria-label="Minimize {{ opts.title }}" aria-pressed="false" disabled></button>
+      {%- endif %}
+      <button class="light light--minimize" type="button" data-action="minimize" aria-label="Minimize {{ opts.title }}" disabled></button>
       <button class="light light--zoom" type="button" data-action="zoom" aria-label="Zoom {{ opts.title }}" aria-pressed="false" disabled></button>
     </div>
-    <h2 class="window__title" id="{{ opts.id }}-title">{{ opts.title }}</h2>
-    {% if opts.tools %}<div class="window__tools">{% include "tools/" + opts.tools + ".njk" %}</div>{% endif %}
-  </div>
-  <div class="window__body">
+    <h2 class="win__title" id="{{ opts.id }}-title"><img class="win__icon" src="/assets/img/apps/{{ opts.icon }}.svg" width="16" height="16" alt="" draggable="false">{{ opts.title }}</h2>
+  </header>
+  <div class="win__body">
     {{ caller() }}
   </div>
 </section>

@@ -1,0 +1,113 @@
+{
+  "updated": "12/2026",
+  "education": [
+    {
+      "school": "Iowa State University",
+      "degree": "B.S. in Computer Engineering, Minor in Artificial Intelligence",
+      "location": "Ames, IA",
+      "dates": "8/2026 – Expected 2028"
+    },
+    {
+      "school": "BITS Pilani, Hyderabad Campus",
+      "degree": "B.E. (Hons.) Computer Science, first two years (2+2 transfer to Iowa State)",
+      "location": "Hyderabad, India",
+      "dates": "7/2024 – 5/2026"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Undergraduate Research Assistant",
+      "org": "AI Institute for Resilient Agriculture (AIIRA)",
+      "note": "NSF & USDA-Funded",
+      "location": "Ames, IA",
+      "dates": "10/2026 – Present",
+      "bullets": [
+        "Building vision-language models (VLMs) that guide a robotic arm to harvest saffron, at a <strong>$20M</strong> national AI institute partnered with Carnegie Mellon and NYU; work aimed at publication."
+      ]
+    },
+    {
+      "role": "Founding Engineer",
+      "org": "Hivemind",
+      "note": "AI Portfolio Intelligence",
+      "location": "Bengaluru, India",
+      "dates": "4/2026 – 10/2026",
+      "bullets": [
+        "Built the core AI behind Iris, a platform showing investors how world events ripple into the stocks they own.",
+        "Engineered a knowledge graph linking <strong>11,000+ companies</strong> through <strong>27,000+ relationships</strong> (supply chains, ownership, policy) so Iris can trace hidden risk back to each holding.",
+        "Built Python pipelines ingesting <strong>1.2M+ data points/day</strong> from 96+ sources, and LLM agents (RAG) that write daily briefs where every claim links to its source."
+      ]
+    },
+    {
+      "role": "Software Engineering Intern",
+      "org": "ApexFlo Labs",
+      "location": "Bengaluru, India",
+      "dates": "5/2026 – 7/2026",
+      "bullets": [
+        "Shipped two AI products from scratch: an LLM-powered IT help desk and a real-time healthcare safety monitor.",
+        "Replaced ticket forms with an LLM assistant that classifies and routes requests, on an event-sourced FastAPI/PostgreSQL backend and React/TypeScript app with 4-role access control, validating every model output.",
+        "Built fall, person-down and loitering detection running at <strong>18.6 FPS on a laptop CPU</strong> (no GPU) with skeleton tracking and an ST-GCN model (F1 0.78), exported to ONNX with 100% prediction agreement for edge devices."
+      ]
+    },
+    {
+      "role": "Student Research Assistant, DRDO-Funded Project",
+      "org": "BITS Pilani, Hyderabad",
+      "note": "Computer Vision Surveillance",
+      "location": "Hyderabad, India",
+      "dates": "1/2026 – 5/2026",
+      "bullets": [
+        "Selected for a DRDO-funded defense project recognizing human activity from surveillance video in real time.",
+        "Built person detection and tracking with YOLOv11, and trained a temporal convolutional network on NTU RGB+D skeleton data (10K+ sequences, 24 actions) on NVIDIA T4 GPUs."
+      ]
+    },
+    {
+      "role": "Software Engineering Intern",
+      "org": "Uzox",
+      "note": "15M Lifetime Users",
+      "location": "Remote",
+      "dates": "10/2025 – 2/2026",
+      "bullets": [
+        "Built production backend for one of Discord’s largest music bots, serving <strong>200K+ MAU</strong> and <strong>3M+ streams/week</strong>.",
+        "Developed Node.js/Express microservices on Docker and Kubernetes, plus a WebSocket sharding layer with caching and load balancing that kept real-time latency <strong>under 50 ms</strong> at peak traffic."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "title": "HAD-Stack: A Hamiltonian Stackelberg Game for Robust Fraud Detection",
+      "venue": "IEEE DSAA 2026",
+      "bullets": [
+        "Co-authored (under review) a fraud detector trained as an attacker-vs-defender game with physics-inspired controls.",
+        "Reached <strong>0.9948 AUC</strong> on 26,393 real UPI payments and <strong>halved false alarms</strong> versus a Transformer baseline."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "PRISM: Maternal-Health Clinical Decision Support",
+      "stack": "React, TypeScript, Supabase",
+      "bullets": [
+        "Built a full-stack clinical app for an Indian Council of Medical Research (ICMR) project, guiding doctors through high-risk pregnancy care with a rules engine that explains every risk score."
+      ]
+    },
+    {
+      "title": "Multimodal Agricultural Intelligence Platform",
+      "stack": "Python, LLMs, RAG",
+      "bullets": [
+        "Built a multilingual AI farming assistant that indexes agricultural documents for semantic retrieval (RAG) and combines answers with live weather data for context-aware advice."
+      ]
+    },
+    {
+      "title": "Smart Hospital Edge AI on FPGA",
+      "stack": "Verilog, Zynq-7020",
+      "bullets": [
+        "Trained a 1D CNN on MIT-BIH ECG data, quantized it to INT8 (<strong>4x</strong> smaller) with a custom PyTorch pipeline, and ran it in Verilog on a Zynq-7020 FPGA at 100 MHz."
+      ]
+    }
+  ],
+  "skills": [
+    { "label": "Languages", "items": "Python, C++, C, Java, JavaScript, TypeScript, Go, Rust, SQL, Verilog" },
+    { "label": "Frameworks/Data", "items": "Node.js, Express, FastAPI, React, PostgreSQL, MongoDB, Supabase, REST APIs, WebSockets" },
+    { "label": "AI Systems", "items": "LLMs, RAG, agentic AI, knowledge graphs, VLMs, PyTorch, TensorFlow, OpenCV, ONNX, adversarial ML" },
+    { "label": "Cloud/Infra", "items": "AWS, Google Cloud, Docker, Kubernetes, CI/CD, Prometheus, Grafana, Git, Linux, CUDA" }
+  ]
+}

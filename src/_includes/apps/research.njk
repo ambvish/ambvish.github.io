@@ -1,0 +1,30 @@
+{# Research: Finder-style, each item shown by its emblem. Click one to read it; Back returns to the grid. #}
+{% from "macros/window.njk" import window with context %}
+{% from "macros/draft.njk" import badge %}
+{% call window({ id: "research", title: "Research", icon: "research", app: true }) %}
+<div class="nav nav--finder" data-nav>
+  <div class="pathbar">
+    <button class="backbtn backbtn--pill" type="button" data-nav-back>‹ Back</button>
+    <p class="pathbar__path"><span data-nav-root>Research — {{ desk.research | length }} items</span><span class="pathbar__crumb" data-nav-crumb></span></p>
+  </div>
+  <div class="nav__list">
+    {%- for group, items in desk.research | groupby("group") %}
+    <h3 class="files__group">{{ group }}</h3>
+    <ul class="files">
+      {%- for item in items %}
+      <li{% if item.draft %} class="is-draft"{% endif %}>
+        <a class="file" href="/research/{{ item.slug }}/" data-open-article="research-{{ item.slug }}" data-search="{{ item.title }}" data-kind="Research" data-detail="{{ item.headline }}">
+          <img class="file__icon file__icon--emblem" src="{{ item.image }}" width="240" height="240" alt="" draggable="false">
+          <span class="file__name">{{ item.short }}{{ badge(item, "status") }}</span>
+          <span class="file__sub">{{ item.kind }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+  <div class="nav__detail">
+    <div class="nav__content" data-nav-content tabindex="-1"></div>
+  </div>
+</div>
+{% endcall %}

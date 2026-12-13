@@ -1,28 +1,89 @@
 {
   "roles": [
     {
+      "slug": "aiira",
+      "org": "AIIRA",
+      "product": "AI Institute for Resilient Agriculture",
+      "role": "Undergraduate Research Assistant",
+      "dates": "10/2026 – Present",
+      "location": "Ames, IA",
+      "headline": "Teaching a Robotic Arm to Harvest Saffron",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Undergraduate Research Assistant"
+        },
+        {
+          "label": "Dates",
+          "value": "10/2026 – Present"
+        },
+        {
+          "label": "Location",
+          "value": "Ames, IA"
+        },
+        {
+          "label": "Institute",
+          "value": "AI Institute for Resilient Agriculture (AIIRA), NSF & USDA-funded"
+        }
+      ],
+      "lede": "Building vision-language models (VLMs) that guide a robotic arm to harvest saffron, at a $20M national AI institute partnered with Carnegie Mellon and NYU; work aimed at publication.",
+      "tags": [
+        "VLMs",
+        "Robotics",
+        "Computer Vision"
+      ]
+    },
+    {
       "slug": "hivemind",
       "org": "Hivemind",
       "product": "Iris",
       "role": "Founding Engineer",
-      "dates": "2026 – Present",
+      "dates": "4/2026 – 10/2026",
       "location": "Bengaluru, India (hybrid)",
       "image": "/assets/img/experience/hivemind.png",
       "headline": "Reading the Night So Investors Don't Have To",
       "facts": [
-        { "label": "Role", "value": "Founding Engineer" },
-        { "label": "Dates", "value": "2026 – Present" },
-        { "label": "Location", "value": "Bengaluru, India (hybrid)" },
-        { "label": "Product", "value": "Iris, portfolio intelligence for individual investors" },
-        { "label": "Website", "value": "hivemind.inc", "href": "https://hivemind.inc" }
+        {
+          "label": "Role",
+          "value": "Founding Engineer"
+        },
+        {
+          "label": "Dates",
+          "value": "4/2026 – 10/2026"
+        },
+        {
+          "label": "Location",
+          "value": "Bengaluru, India (hybrid)"
+        },
+        {
+          "label": "Product",
+          "value": "Iris, portfolio intelligence for individual investors"
+        },
+        {
+          "label": "Website",
+          "value": "hivemind.inc",
+          "href": "https://hivemind.inc"
+        }
       ],
       "lede": "Hivemind's Iris is a portfolio-intelligence product for individual investors. It reads filings, news, and the supply-chain map behind a person's holdings overnight and surfaces the few things that actually reach their portfolio.",
       "metricsHeading": "Scale",
       "metrics": [
-        { "value": "11,000+", "label": "Companies" },
-        { "value": "27,000+", "label": "Links" },
-        { "value": "96+", "label": "Sources" },
-        { "value": "1.2M+", "label": "Data points per day, feeding daily briefs" }
+        {
+          "value": "11,000+",
+          "label": "Companies"
+        },
+        {
+          "value": "27,000+",
+          "label": "Links"
+        },
+        {
+          "value": "96+",
+          "label": "Sources"
+        },
+        {
+          "value": "1.2M+",
+          "label": "Data points per day, feeding daily briefs"
+        }
       ],
       "partsHeading": "What I built",
       "parts": [
@@ -30,15 +91,24 @@
           "title": "LLM research pipelines",
           "text": "LLM-powered research pipelines built on retrieval-augmented generation.",
           "rows": [
-            { "label": "Approach", "text": "Retrieval-augmented generation (RAG)" },
-            { "label": "Output", "text": "Traceable, source-cited outputs" }
+            {
+              "label": "Approach",
+              "text": "Retrieval-augmented generation (RAG)"
+            },
+            {
+              "label": "Output",
+              "text": "Traceable, source-cited outputs"
+            }
           ]
         },
         {
           "title": "Company knowledge graph",
           "text": "The knowledge graph that maps relationships between companies.",
           "rows": [
-            { "label": "Relationships", "text": "Supply chains · ownership · policy · earnings · macro events" }
+            {
+              "label": "Relationships",
+              "text": "Supply chains · ownership · policy · earnings · macro events"
+            }
           ]
         }
       ],
@@ -59,18 +129,42 @@
       "image": "/assets/img/experience/apexflo.png",
       "headline": "Teaching a Laptop to Notice a Fall",
       "facts": [
-        { "label": "Role", "value": "Software Engineering Intern" },
-        { "label": "Dates", "value": "5/2026 – 7/2026" },
-        { "label": "Location", "value": "Bengaluru, India" },
-        { "label": "Built", "value": "Hermathena · Behavior Intelligence Engine" }
+        {
+          "label": "Role",
+          "value": "Software Engineering Intern"
+        },
+        {
+          "label": "Dates",
+          "value": "5/2026 – 7/2026"
+        },
+        {
+          "label": "Location",
+          "value": "Bengaluru, India"
+        },
+        {
+          "label": "Built",
+          "value": "Hermathena · Behavior Intelligence Engine"
+        }
       ],
       "lede": "Two systems: Hermathena, an AI-powered IT service management platform, and a privacy-first, real-time human-behavior recognition engine that runs at 18.6 FPS on a laptop CPU (no GPU).",
       "metricsHeading": "At a glance",
       "metrics": [
-        { "value": "18.6 FPS", "label": "Behavior recognition on a laptop CPU, no GPU" },
-        { "value": "0.78", "label": "Fall-detection F1 on the URFD dataset" },
-        { "value": "100%", "label": "Prediction agreement after ONNX export" },
-        { "value": "4", "label": "Roles with server-enforced permissions" }
+        {
+          "value": "18.6 FPS",
+          "label": "Behavior recognition on a laptop CPU, no GPU"
+        },
+        {
+          "value": "0.78",
+          "label": "Fall-detection F1 on the URFD dataset"
+        },
+        {
+          "value": "100%",
+          "label": "Prediction agreement after ONNX export"
+        },
+        {
+          "value": "4",
+          "label": "Roles with server-enforced permissions"
+        }
       ],
       "partsHeading": "What I built",
       "parts": [
@@ -78,22 +172,51 @@
           "title": "Hermathena",
           "text": "An AI-powered IT service management platform.",
           "rows": [
-            { "label": "Intake", "text": "A natural-language, LLM-driven assistant replaces static ticket forms" },
-            { "label": "Workflow", "text": "Requests flow through classification, SLA tracking, and closure" },
-            { "label": "Backend", "text": "Append-only, event-sourced Python/FastAPI + PostgreSQL" },
-            { "label": "App", "text": "Role-based React + TypeScript (Vite), with server-enforced permissions across four roles" }
+            {
+              "label": "Intake",
+              "text": "A natural-language, LLM-driven assistant replaces static ticket forms"
+            },
+            {
+              "label": "Workflow",
+              "text": "Requests flow through classification, SLA tracking, and closure"
+            },
+            {
+              "label": "Backend",
+              "text": "Append-only, event-sourced Python/FastAPI + PostgreSQL"
+            },
+            {
+              "label": "App",
+              "text": "Role-based React + TypeScript (Vite), with server-enforced permissions across four roles"
+            }
           ],
-          "link": { "label": "Read the Hermathena write-up", "href": "/projects/hermathena/", "article": "projects-hermathena" }
+          "link": {
+            "label": "Read the Hermathena write-up",
+            "href": "/projects/hermathena/",
+            "article": "projects-hermathena"
+          }
         },
         {
           "title": "Behavior engine",
           "text": "A privacy-first, real-time human-behavior recognition engine running at 18.6 FPS on a laptop CPU (no GPU).",
           "rows": [
-            { "label": "Fall detection", "text": "Skeleton-based ST-GCN, F1 0.78 on the URFD dataset" },
-            { "label": "Person-down, loitering", "text": "Rule-based detection on one shared backbone" },
-            { "label": "Deployment", "text": "Exported to ONNX with 100% prediction agreement" }
+            {
+              "label": "Fall detection",
+              "text": "Skeleton-based ST-GCN, F1 0.78 on the URFD dataset"
+            },
+            {
+              "label": "Person-down, loitering",
+              "text": "Rule-based detection on one shared backbone"
+            },
+            {
+              "label": "Deployment",
+              "text": "Exported to ONNX with 100% prediction agreement"
+            }
           ],
-          "link": { "label": "Read the Behavior Intelligence Engine write-up", "href": "/projects/behavior-engine/", "article": "projects-behavior-engine" }
+          "link": {
+            "label": "Read the Behavior Intelligence Engine write-up",
+            "href": "/projects/behavior-engine/",
+            "article": "projects-behavior-engine"
+          }
         }
       ],
       "tags": [
@@ -117,11 +240,26 @@
       "image": "/assets/img/experience/icmr-prism.png",
       "headline": "A Second Opinion for High-Risk Pregnancies",
       "facts": [
-        { "label": "Role", "value": "Project Engineer (freelance)" },
-        { "label": "Dates", "value": "5/2026 – 6/2026" },
-        { "label": "Location", "value": "Remote" },
-        { "label": "For", "value": "A project with the Indian Council of Medical Research" },
-        { "label": "Credit", "value": "Team project" }
+        {
+          "label": "Role",
+          "value": "Project Engineer (freelance)"
+        },
+        {
+          "label": "Dates",
+          "value": "5/2026 – 6/2026"
+        },
+        {
+          "label": "Location",
+          "value": "Remote"
+        },
+        {
+          "label": "For",
+          "value": "A project with the Indian Council of Medical Research"
+        },
+        {
+          "label": "Credit",
+          "value": "Team project"
+        }
       ],
       "lede": "A full-stack clinical dashboard built for a project with the Indian Council of Medical Research, helping Medical Officers manage high-risk pregnancies.",
       "partsHeading": "What we built",
@@ -134,13 +272,22 @@
           "title": "Guideline-based workflows",
           "text": "Workflows that follow clinical guidelines across five stages.",
           "pointsLabel": "Stages",
-          "points": ["Risk assessment", "Diagnosis", "Treatment planning", "Monitoring", "Referral"]
+          "points": [
+            "Risk assessment",
+            "Diagnosis",
+            "Treatment planning",
+            "Monitoring",
+            "Referral"
+          ]
         },
         {
           "title": "Full-stack dashboard",
           "text": "The dashboard Medical Officers use to manage high-risk pregnancies.",
           "rows": [
-            { "label": "Stack", "text": "React · TypeScript · Supabase" }
+            {
+              "label": "Stack",
+              "text": "React · TypeScript · Supabase"
+            }
           ]
         }
       ],
@@ -149,7 +296,11 @@
       "related": {
         "heading": "Related",
         "links": [
-          { "label": "Read the PRISM write-up", "href": "/projects/prism/", "article": "projects-prism" }
+          {
+            "label": "Read the PRISM write-up",
+            "href": "/projects/prism/",
+            "article": "projects-prism"
+          }
         ]
       },
       "tags": [
@@ -169,17 +320,38 @@
       "image": "/assets/img/experience/drdo-har.png",
       "headline": "Reading Motion, One Skeleton at a Time",
       "facts": [
-        { "label": "Role", "value": "Student Research Assistant" },
-        { "label": "Dates", "value": "1/2026 – 5/2026" },
-        { "label": "Location", "value": "BITS Pilani, Hyderabad" },
-        { "label": "Funding", "value": "DRDO's Aeronautics Research & Development Board" }
+        {
+          "label": "Role",
+          "value": "Student Research Assistant"
+        },
+        {
+          "label": "Dates",
+          "value": "1/2026 – 5/2026"
+        },
+        {
+          "label": "Location",
+          "value": "BITS Pilani, Hyderabad"
+        },
+        {
+          "label": "Funding",
+          "value": "DRDO's Aeronautics Research & Development Board"
+        }
       ],
       "lede": "An end-to-end activity-recognition system, built on a project funded by DRDO's Aeronautics Research & Development Board: real-time person detection and tracking, plus skeleton-based action recognition.",
       "metricsHeading": "At a glance",
       "metrics": [
-        { "value": "10K+", "label": "NTU RGB+D 3D-skeleton sequences" },
-        { "value": "24", "label": "Action classes" },
-        { "value": "Tesla T4", "label": "NVIDIA GPUs used for training" }
+        {
+          "value": "10K+",
+          "label": "NTU RGB+D 3D-skeleton sequences"
+        },
+        {
+          "value": "24",
+          "label": "Action classes"
+        },
+        {
+          "value": "Tesla T4",
+          "label": "NVIDIA GPUs used for training"
+        }
       ],
       "partsHeading": "What I built",
       "parts": [
@@ -191,8 +363,14 @@
           "title": "Skeleton-based action recognition",
           "text": "A Temporal Convolutional Network (TCN) trained on NTU RGB+D 3D-skeleton data.",
           "rows": [
-            { "label": "Data", "text": "10K+ sequences, 24 action classes" },
-            { "label": "Compute", "text": "NVIDIA Tesla T4 GPUs" }
+            {
+              "label": "Data",
+              "text": "10K+ sequences, 24 action classes"
+            },
+            {
+              "label": "Compute",
+              "text": "NVIDIA Tesla T4 GPUs"
+            }
           ]
         },
         {
@@ -221,18 +399,42 @@
       "image": "/assets/img/experience/research-fellow.png",
       "headline": "Where Physics Meets Adversarial ML",
       "facts": [
-        { "label": "Role", "value": "Undergraduate Research Fellow" },
-        { "label": "Dates", "value": "11/2025 – Present" },
-        { "label": "Location", "value": "BITS Pilani, Hyderabad" },
-        { "label": "Advisor", "value": "Prof. Aneesh S. Chivukula" },
-        { "label": "Focus", "value": "Adversarial machine learning · physics-guided models" }
+        {
+          "label": "Role",
+          "value": "Undergraduate Research Fellow"
+        },
+        {
+          "label": "Dates",
+          "value": "11/2025 – Present"
+        },
+        {
+          "label": "Location",
+          "value": "BITS Pilani, Hyderabad"
+        },
+        {
+          "label": "Advisor",
+          "value": "Prof. Aneesh S. Chivukula"
+        },
+        {
+          "label": "Focus",
+          "value": "Adversarial machine learning · physics-guided models"
+        }
       ],
       "lede": "Undergraduate research with Prof. Aneesh S. Chivukula on adversarial machine learning and physics-guided models.",
       "metricsHeading": "HAD-Stack results",
       "metrics": [
-        { "value": "0.9948", "label": "Clean AUC-ROC on 26,393 real UPI transactions" },
-        { "value": "42 → 21", "label": "False positives vs. a strong Transformer baseline" },
-        { "value": "0.9988", "label": "AUC under an FGSM evasion attack" }
+        {
+          "value": "0.9948",
+          "label": "Clean AUC-ROC on 26,393 real UPI transactions"
+        },
+        {
+          "value": "42 → 21",
+          "label": "False positives vs. a strong Transformer baseline"
+        },
+        {
+          "value": "0.9988",
+          "label": "AUC under an FGSM evasion attack"
+        }
       ],
       "partsHeading": "Work with Prof. Chivukula",
       "parts": [
@@ -240,14 +442,25 @@
           "title": "HAD-Stack",
           "text": "A physics-guided adversarial training framework for fraud detection.",
           "rows": [
-            { "label": "Status", "text": "Co-authored; under review at IEEE DSAA 2026" }
+            {
+              "label": "Status",
+              "text": "Co-authored; under review at IEEE DSAA 2026"
+            }
           ],
-          "link": { "label": "Read about HAD-Stack", "href": "/research/had-stack/", "article": "research-had-stack" }
+          "link": {
+            "label": "Read about HAD-Stack",
+            "href": "/research/had-stack/",
+            "article": "research-had-stack"
+          }
         },
         {
           "title": "Hamiltonian solvers & QHNet",
           "text": "A study project on self-consistent solvers, Bose–Hubbard dynamics, and a graph neural network that learns Hamiltonians, supervised by Prof. Chivukula.",
-          "link": { "label": "Read the study project", "href": "/research/hamiltonian-qhnet/", "article": "research-hamiltonian-qhnet" }
+          "link": {
+            "label": "Read the study project",
+            "href": "/research/hamiltonian-qhnet/",
+            "article": "research-hamiltonian-qhnet"
+          }
         }
       ],
       "endorsement": {
@@ -269,17 +482,38 @@
       "image": "/assets/img/experience/uzox.png",
       "headline": "Three Million Songs a Week, Fifty Milliseconds Each",
       "facts": [
-        { "label": "Role", "value": "Software Engineering Intern" },
-        { "label": "Dates", "value": "10/2025 – 2/2026" },
-        { "label": "Location", "value": "Remote" },
-        { "label": "Product", "value": "A distributed Discord music platform" }
+        {
+          "label": "Role",
+          "value": "Software Engineering Intern"
+        },
+        {
+          "label": "Dates",
+          "value": "10/2025 – 2/2026"
+        },
+        {
+          "label": "Location",
+          "value": "Remote"
+        },
+        {
+          "label": "Product",
+          "value": "A distributed Discord music platform"
+        }
       ],
       "lede": "Backend services for a distributed Discord music platform serving 200K+ monthly active users and 3M+ weekly audio streams.",
       "metricsHeading": "Scale",
       "metrics": [
-        { "value": "200K+", "label": "Monthly active users" },
-        { "value": "3M+", "label": "Weekly audio streams" },
-        { "value": "Sub-50 ms", "label": "Real-time latency" }
+        {
+          "value": "200K+",
+          "label": "Monthly active users"
+        },
+        {
+          "value": "3M+",
+          "label": "Weekly audio streams"
+        },
+        {
+          "value": "Sub-50 ms",
+          "label": "Real-time latency"
+        }
       ],
       "partsHeading": "What I built",
       "parts": [
@@ -287,7 +521,10 @@
           "title": "Microservices",
           "text": "RESTful microservices in Node.js (Express).",
           "rows": [
-            { "label": "Platform", "text": "Docker and Kubernetes, with service discovery" }
+            {
+              "label": "Platform",
+              "text": "Docker and Kubernetes, with service discovery"
+            }
           ]
         },
         {
