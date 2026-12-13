@@ -13,6 +13,7 @@
   },
   "typing": [
     "Computer Engineering @ Iowa State",
+    "Computer Science @ BITS",
     "AI Research · VLMs & Computer Vision @ AIIRA",
     "Ex-Founding Engineer @ Hivemind",
     "Building AI systems"
@@ -41,7 +42,7 @@
       },
       {
         "paragraphs": [
-          "I’m an Undergraduate Research Assistant at the <strong>AI Institute for Resilient Agriculture (AIIRA)</strong>, a $20M NSF- and USDA-funded national AI institute partnered with Carnegie Mellon and NYU. There I build <strong>vision-language models (VLMs)</strong> and <strong>AI systems</strong> that guide a robotic arm to harvest saffron, and I’m building a sensor gantry for crops, in work aimed at publication."
+          "I’m an Undergraduate Research Assistant at the <strong>AI Institute for Resilient Agriculture (AIIRA)</strong>, a $20M NSF- and USDA-funded national AI institute partnered with Carnegie Mellon and NYU. I build <strong>vision-language models (VLMs)</strong> and <strong>AI systems</strong> that guide a robotic arm to harvest saffron, and I’m developing a sensor gantry for crops. The work is aimed at publication."
         ],
         "photo": {
           "src": "/assets/img/about/tie.jpg",
@@ -57,11 +58,11 @@
           "Outside of work, I love long bike rides on my <strong>Royal Enfield</strong>, usually fueled by a can of <strong>Monster Energy</strong>."
         ],
         "photo": {
-          "src": "/assets/img/about/sunset.jpg",
+          "src": "/assets/img/about/monster.jpg",
           "width": 800,
           "height": 600,
-          "alt": "Buildings and trees under a sunset sky",
-          "caption": "Sunset",
+          "alt": "A can of Monster Energy on a rock, looking out over trees and buildings at sunset",
+          "caption": "Sunset fuel",
           "wide": true
         }
       }
@@ -108,5 +109,6 @@
       "label": "Letters",
       "title": "Recommendations"
     }
-  ]
+  ],
+  "schoolEmail": "ambvish@iastate.edu"
 }

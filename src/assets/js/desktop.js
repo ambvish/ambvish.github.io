@@ -23,7 +23,7 @@ const SIZES = {
   projects: [720, 500],
   research: [680, 420],
   resume: [640, 620],
-  mail: [560, 480],
+  mail: [620, 480],
   blog: [680, 520],
   letters: [640, 600],
 };
