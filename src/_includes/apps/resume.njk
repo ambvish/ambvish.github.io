@@ -46,18 +46,6 @@
     {%- endfor %}
   </section>
 
-  <section class="cv__section" aria-labelledby="cv-projects">
-    <h4 class="cv__label" id="cv-projects">Projects</h4>
-    {%- for project in cv.projects %}
-    <div class="cv__item">
-      <div class="cv__row"><h5 class="cv__title">{{ project.title }}</h5><span class="cv__date">{{ project.stack }}</span></div>
-      <ul class="cv__bullets">
-        {%- for bullet in project.bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
-      </ul>
-    </div>
-    {%- endfor %}
-  </section>
-
   <section class="cv__section" aria-labelledby="cv-education">
     <h4 class="cv__label" id="cv-education">Education</h4>
     {%- for school in cv.education %}
