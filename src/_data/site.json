@@ -41,19 +41,20 @@
       },
       {
         "paragraphs": [
-          "I’m an Undergraduate Research Assistant at the <strong>AI Institute for Resilient Agriculture (AIIRA)</strong>, a $20M NSF- and USDA-funded national AI institute partnered with Carnegie Mellon and NYU. There I build <strong>vision-language models (VLMs)</strong> and <strong>computer vision</strong> that guide a robotic arm to harvest saffron, in work aimed at publication."
+          "I’m an Undergraduate Research Assistant at the <strong>AI Institute for Resilient Agriculture (AIIRA)</strong>, a $20M NSF- and USDA-funded national AI institute partnered with Carnegie Mellon and NYU. There I build <strong>vision-language models (VLMs)</strong> and <strong>AI systems</strong> that guide a robotic arm to harvest saffron, and I’m building a sensor gantry for crops, in work aimed at publication."
         ],
         "photo": {
           "src": "/assets/img/about/tie.jpg",
           "width": 600,
           "height": 800,
           "alt": "Vishnuteja smiling while fixing his tie",
-          "caption": "Dressing up"
+          "caption": "Final touches"
         }
       },
       {
         "paragraphs": [
-          "Before that, I was a <strong>Founding Engineer</strong> at <a href=\"https://hivemind.inc\" target=\"_blank\" rel=\"noopener noreferrer\">Hivemind<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (opens in a new tab)</span></a>, building the core AI behind Iris, an AI portfolio-intelligence platform."
+          "Before that, I was a <strong>Founding Engineer</strong> at <a href=\"https://hivemind.inc\" target=\"_blank\" rel=\"noopener noreferrer\">Hivemind<span aria-hidden=\"true\"> ↗</span><span class=\"visually-hidden\"> (opens in a new tab)</span></a>, building the core AI behind Iris, an AI portfolio-intelligence platform.",
+          "Outside of work, I love long bike rides on my <strong>Royal Enfield</strong>, usually fueled by a can of <strong>Monster Energy</strong>."
         ],
         "photo": {
           "src": "/assets/img/about/sunset.jpg",

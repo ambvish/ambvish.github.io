@@ -22,7 +22,8 @@
       "location": "Ames, IA",
       "dates": "Oct 2026 – Present",
       "bullets": [
-        "Building vision-language models (VLMs) that guide a robotic arm to harvest saffron, at a <strong>$20M</strong> national AI institute partnered with Carnegie Mellon and NYU; work aimed at publication."
+        "Building <strong>vision-language models (VLMs)</strong> and AI systems that guide a robotic arm to harvest saffron, at a <strong>$20M</strong> national AI institute partnered with Carnegie Mellon and NYU.",
+        "Also building a sensor gantry for crops; the work is aimed at publication."
       ]
     },
     {
@@ -32,9 +33,10 @@
       "location": "Bengaluru, India",
       "dates": "Apr 2026 – Oct 2026",
       "bullets": [
-        "Built the core AI behind Iris, a platform showing investors how world events ripple into the stocks they own.",
-        "Engineered a knowledge graph linking <strong>11,000+ companies</strong> through <strong>27,000+ relationships</strong> (supply chains, ownership, policy) so Iris can trace hidden risk back to each holding.",
-        "Built Python pipelines ingesting <strong>1.2M+ data points/day</strong> from 96+ sources, and LLM agents (RAG) that write daily briefs where every claim links to its source."
+        "Built the core AI behind Iris, a portfolio-intelligence platform that reads filings, news and the supply-chain map behind an investor’s holdings overnight, and surfaces the few events that actually reach their portfolio.",
+        "Engineered a knowledge graph linking <strong>11,000+ companies</strong> through <strong>27,000+ relationships</strong> (supply chains, ownership, policy, earnings and macro events) so Iris can trace hidden risk back to each holding.",
+        "Built Python pipelines ingesting <strong>1.2M+ data points/day</strong> from 96+ sources to feed daily briefs.",
+        "Built LLM research agents on retrieval-augmented generation (RAG) with traceable output: every claim in a brief links to its source."
       ]
     },
     {
@@ -43,9 +45,20 @@
       "location": "Bengaluru, India",
       "dates": "May 2026 – Jul 2026",
       "bullets": [
-        "Shipped two AI products from scratch: an LLM-powered IT help desk and a real-time healthcare safety monitor.",
-        "Replaced ticket forms with an LLM assistant that classifies and routes requests, on an event-sourced FastAPI/PostgreSQL backend and React/TypeScript app with 4-role access control, validating every model output.",
-        "Built fall, person-down and loitering detection running at <strong>18.6 FPS on a laptop CPU</strong> (no GPU) with skeleton tracking and an ST-GCN model (F1 0.78), exported to ONNX with 100% prediction agreement for edge devices."
+        "Shipped two AI products from scratch: Hermathena, an LLM-powered IT help desk, and a privacy-first, real-time healthcare safety monitor.",
+        "Hermathena replaces static ticket forms with a natural-language LLM assistant that classifies and routes requests through SLA tracking to closure, validating every model output, on an append-only, event-sourced FastAPI/PostgreSQL backend and a React/TypeScript app with server-enforced permissions across 4 roles.",
+        "The safety monitor detects falls, people down and loitering on one shared backbone at <strong>18.6 FPS on a laptop CPU</strong> (no GPU); its skeleton-based ST-GCN fall detector scored F1 0.78 on the URFD dataset, and the ONNX export kept 100% prediction agreement for edge devices."
+      ]
+    },
+    {
+      "role": "Project Engineer (freelance)",
+      "org": "Indian Council of Medical Research (ICMR)",
+      "note": "PRISM · Team project",
+      "location": "Remote",
+      "dates": "May 2026 – Jun 2026",
+      "bullets": [
+        "Built PRISM with a team: a full-stack clinical decision-support app for a project with ICMR, India’s apex biomedical research body, helping Medical Officers manage high-risk pregnancies.",
+        "Guides doctors through guideline-based workflows across five stages (risk assessment, diagnosis, treatment planning, monitoring and referral), with a typed, reusable rules engine that explains every risk score and role-based access, on React, TypeScript and Supabase."
       ]
     },
     {
@@ -55,8 +68,9 @@
       "location": "Hyderabad, India",
       "dates": "Jan 2026 – May 2026",
       "bullets": [
-        "Selected for a DRDO-funded defense project recognizing human activity from surveillance video in real time.",
-        "Built person detection and tracking with YOLOv11, and trained a temporal convolutional network on NTU RGB+D skeleton data (10K+ sequences, 24 actions) on NVIDIA T4 GPUs."
+        "Selected for a defense project funded by DRDO’s Aeronautics Research & Development Board, recognizing human activity from surveillance video in real time.",
+        "Built real-time person detection and tracking with YOLOv11, and trained a temporal convolutional network on NTU RGB+D 3D-skeleton data (<strong>10K+ sequences, 24 actions</strong>) on NVIDIA Tesla T4 GPUs.",
+        "Integrated both modules into one end-to-end activity-recognition system."
       ]
     },
     {
@@ -67,7 +81,8 @@
       "dates": "Oct 2025 – Feb 2026",
       "bullets": [
         "Built production backend for one of Discord’s largest music bots, serving <strong>200K+ MAU</strong> and <strong>3M+ streams/week</strong>.",
-        "Developed Node.js/Express microservices on Docker and Kubernetes, plus a WebSocket sharding layer with caching and load balancing that kept real-time latency <strong>under 50 ms</strong> at peak traffic."
+        "Developed RESTful Node.js/Express microservices on Docker and Kubernetes, with service discovery.",
+        "Built a WebSocket sharding layer with caching and load balancing that kept real-time latency <strong>under 50 ms</strong> at peak traffic."
       ]
     }
   ],

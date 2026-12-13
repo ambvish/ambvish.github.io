@@ -34,7 +34,7 @@
           "width": 1100,
           "height": 905,
           "alt": "The control GUI after a test run: a warehouse map with the driven route, scanned carts, a bumped bin, a maintenance opening, and the robot parked at Bay 1 with a banner reading Parked at Bay 1, ready for pickup",
-          "caption": "The live warehouse map I built, at the end of a real test run.",
+          "caption": "The live warehouse map at the end of a real test run.",
           "narrow": true
         }
       ],
@@ -56,9 +56,11 @@
           ]
         },
         {
-          "heading": "My part",
+          "heading": "Under the hood",
           "paragraphs": [
-            "I built the warehouse-map GUI and the WiFi–UART communication, the driving and straight-line control, bump avoidance, start and park, and the object mapping on the GUI, and I handled integration and testing. On the proposal I drew the technical sketch, wrote the application narrative, and did the final editing. I also pointed out that the operator and the safety supervisor both need the same live picture of the floor, which became the shared hazard map."
+            "The laptop GUI (Python + pygame-ce) talks over TCP to an ESP32 bridge, which connects to the TM4C123 over UART. The firmware’s main loop handles one-letter commands and sends a status line every 200 ms with the robot’s pose, mode, bumpers and floor-sensor readings; scans stream back as one line per angle, then one line per object found.",
+            "The pose comes from the wheel encoders for distance and the IMU for turns, and the map realigns whenever a floor sensor touches the boundary tape. A separate Arduino UNO R4 drives the status lights from a one-wire signal, so they keep working independently of the main controller, and five programmed tunes mark start, bump, boundary, hole and parked.",
+            "The result is one shared, live hazard map: the operator drives from it, and a safety supervisor sees every opening, dropped bin and boundary the courier finds."
           ]
         }
       ],
@@ -68,7 +70,8 @@
         "BNO055 IMU (I2C)",
         "Arduino UNO R4",
         "Python + pygame-ce"
-      ]
+      ],
+      "when": "Fall 2026"
     },
     {
       "slug": "smart-hospital",
